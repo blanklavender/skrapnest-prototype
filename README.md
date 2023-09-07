@@ -1,3 +1,1 @@
-# SkrapNest-C2B-Web
-
-Website based on React.
+A website based on React.
