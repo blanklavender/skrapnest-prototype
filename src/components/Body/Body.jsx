@@ -14,9 +14,13 @@ function Body() {
       <div className="right-partition">
         <h2>Select your location</h2>
         <form>
-          <input type="text" placeholder="Search your city" />
           <select>
-            <option value="option1">Choose an option</option>
+            <option value="option1">Choose your city</option>
+            <option value="option2">Mumbai</option>
+            <option value="option3">Navi Mumbai</option>
+          </select>
+          <select>
+            <option value="option1">Choose your area</option>
             <option value="option2">Mumbai</option>
             <option value="option3">Navi Mumbai</option>
           </select>

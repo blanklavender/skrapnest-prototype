@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import './Navbar.css'; 
 
 function Navbar() {
@@ -14,10 +15,10 @@ function Navbar() {
         <img src="./Logo1.png" alt="logo" className='logo-img'/>
       </div>
       <ul className={`menu ${isMobileMenuOpen ? 'active' : ''}`}>
-        <li><a href="/">HOME</a></li>
-        <li><a href="/about">PICKUPS</a></li>
-        <li><a href="/services">HOW IT WORKS</a></li>
-        <li><a href="/contact">ABOUT US</a></li>
+        <li><Link to="/">HOME</Link></li>
+        <li><Link to="/pickups">PICKUPS</Link></li>
+        <li><Link to="/howitworks">HOW IT WORKS</Link></li>
+        <li><Link to="/aboutus">ABOUT US</Link></li>
       </ul>
       <div className="mobile-menu-toggle" onClick={toggleMobileMenu}>
         <div className={`bar ${isMobileMenuOpen ? 'open' : ''}`}></div>
