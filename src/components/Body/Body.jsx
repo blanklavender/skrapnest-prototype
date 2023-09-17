@@ -1,5 +1,6 @@
 import React from 'react';
 import './Body.css'; // Import your CSS file
+import { Link } from 'react-router-dom';
 
 function Body() {
   return (
@@ -24,7 +25,9 @@ function Body() {
             <option value="option2">Mumbai</option>
             <option value="option3">Navi Mumbai</option>
           </select>
-          <button type="submit">Next</button>
+          <Link to="/select">
+          <button type="submit" className='button-next'>Next</button>
+          </Link>
         </form>
       </div>
     </div>

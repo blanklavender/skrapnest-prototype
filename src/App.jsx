@@ -5,6 +5,8 @@ import Home from "./components/Body/Body";
 import Pickups from "./components/Pickups/Pickups";
 import Howitworks from "./components/Howitworks/Howitworks";
 import Aboutus from "./components/Aboutus/Aboutus";
+import Type from "./components/Type/Type";
+import Scrap from "./components/Scrap/Scrap";
 
 function App() {
   return (
@@ -16,6 +18,8 @@ function App() {
           <Route path="/pickups" element={<Pickups/>}/>
           <Route path="/howitworks" element={<Howitworks/>}/>
           <Route path="/aboutus" element={<Aboutus/>}/>
+          <Route path="/select" element={<Type/>}/>
+          <Route path="/scrap" element={<Scrap/>}/>
         </Routes>
       </Router>
     </>

@@ -1,0 +1,12 @@
+.Carousel{
+    max-width: 96%;
+    height: 250px;
+    background-color: lightgray;
+    border: black solid 4px;
+    border-radius: 1rem;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    margin: 10px auto;
+    padding: 5px;
+}
