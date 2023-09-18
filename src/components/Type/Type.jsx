@@ -9,7 +9,7 @@ const Type = () => {
     <>
     <MyCarousel/>
       <div className='type-body'>
-        <div className="title">
+        <div className="title-quote">
           <h1>What are you looking to sell?</h1>
           <h3>Choose from a wide variety of items</h3>
         </div>
