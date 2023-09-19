@@ -1,7 +1,8 @@
 import React from 'react';
 import MyCarousel from '../MyCarousel/MyCarousel';
+import VendorList from './VendorList';
 
-const Scrap = () => {
+function Scrap({vendors}) {
   return (
     <>
       <MyCarousel/>
@@ -10,19 +11,12 @@ const Scrap = () => {
             <h1>Vendors in Nerul Region</h1>
             <h3>20 vendors in your nearby area</h3>
         </div>
-        <div className="vendor-list">
-          <div className="vendor">
-            <div className="vendor-img">
-              <img src='man.png'/>
-            </div>
-            <div className="vendor-name">Jagdish Patel</div>
-            <div className="vendor-place">Nakoda Old Paper Mart</div>
-          </div>
+        <div className="vendors-list">
+          <VendorList vendors={vendors}/>
         </div>
-      </div>
-      
+      </div>     
     </>  
   )
 }
 
-export default Scrap
+export default Scrap;
