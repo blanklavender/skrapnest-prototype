@@ -1,8 +1,9 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import './VendorDetails.css';
 
 function VendorDetails({ vendors }) {
-  const { id } = useParams(); // Get the vendor ID from the URL params
+  const { id } = useParams(); 
   const vendor = vendors[id];
 
   if (!vendor) {
@@ -11,10 +12,24 @@ function VendorDetails({ vendors }) {
 
   return (
     <div>
-      <h1>Vendor Details</h1>
-      <h2>{vendor.name}</h2>
-      <p>Address: {vendor.address}</p>
-      {/* Add more vendor details as needed */}
+      <div className="place-container">
+        <img src='../mart.png' alt='icon' className='place-image'/>
+      </div>
+      <div className="details-tab">
+        <img src='../man.png' className='details-icon-img'/>
+        <div className="vendor-data">
+          <h2>{vendor.name}</h2>
+          <div className="vendor-place">
+            <img src='../shop-icon.png' alt='icon' className="shop-icon"/>
+            <h5>{vendor.place}</h5>
+          </div>
+          <div className="vendor-place">
+            <img src='../location-icon.png' alt='icon' className="shop-icon"/>
+            <h5>{vendor.address}</h5>
+          </div>
+          <button className='button-next'>Place Order</button>
+        </div>
+      </div>   
     </div>
   );
 }

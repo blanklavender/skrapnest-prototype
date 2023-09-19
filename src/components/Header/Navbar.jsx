@@ -12,7 +12,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="logo">
-        <img src="./Logo1.png" alt="logo" className='logo-img'/>
+        <img src="/Logo1.png" alt="logo" className='logo-img'/>
       </div>
       <ul className={`menu ${isMobileMenuOpen ? 'active' : ''}`}>
         <li><Link to="/">HOME</Link></li>

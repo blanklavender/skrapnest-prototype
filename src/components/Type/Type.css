@@ -36,11 +36,11 @@ h3{
 }
 
 .scrap{
-  background-image: url('Scrap.png');
+  background-image: url('/Scrap.png');
 }
 
 .furniture{
-  background-image: url('Furniture.png');
+  background-image: url('/Furniture.png');
 
 }
 

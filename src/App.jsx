@@ -16,19 +16,44 @@ function App() {
       name: 'Jagdish Patel',
       place: 'Nakoda Old Paper Mart',
       imageURL: 'man.png',
+      address: 'Bhimashankar CHS, Sector 19, Shop No. 7, Nerul East, Navi Mumbai',
     },
     {
       id:2,
       name: 'Jagdish Patel',
       place: 'Nakoda Old Paper Mart',
       imageURL: 'man.png',
+      address: 'Bhimashankar CHS, Sector 19, Shop No. 7, Nerul East, Navi Mumbai',
     },
     {
       id:3,
       name: 'Jagdish Patel',
       place: 'Nakoda Old Paper Mart',
       imageURL: 'man.png',
+      address: 'Bhimashankar CHS, Sector 19, Shop No. 7, Nerul East, Navi Mumbai',
     }
+  ];
+  const materials = [
+    {
+      id:1,
+      item: 'Newspapers',
+    },
+    {
+      id:2,
+      item: 'Plastic',
+    },
+    {
+      id:3,
+      item: 'Cartons',
+    },
+    {
+      id:4,
+      item: 'Iron',
+    },
+    {
+      id:5,
+      item: 'Wood',
+    },
   ];
   return (
     <>
