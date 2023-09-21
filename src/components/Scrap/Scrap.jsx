@@ -1,10 +1,12 @@
-import React from 'react';
+import React from 'react';  
 import MyCarousel from '../MyCarousel/MyCarousel';
 import VendorList from './VendorList';
+import Breadcrumb from '../Breadcrumb/Breadcrumb';
 
 function Scrap({vendors}) {
   return (
     <>
+    <Breadcrumb />
       <MyCarousel/>
       <div className="scrap-body">
         <div className="title-quote">

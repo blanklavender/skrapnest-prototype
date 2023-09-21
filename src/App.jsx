@@ -60,6 +60,7 @@ function App() {
       imageUrl: '/groupSkrap.png',
     },
   ];
+
   return (
     <>
       <Router>

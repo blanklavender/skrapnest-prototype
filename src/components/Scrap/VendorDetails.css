@@ -51,16 +51,6 @@
     max-width: 100%;
     height: auto;
   }
-  
-  .materials-box button {
-    background-color: #007bff;
-    color: #fff;
-    border: none;
-    padding: 5px 10px;
-    cursor: pointer;
-    font-size: 14px;
-  }
-  
 
 .details-icon-img{
     height: 160px;

@@ -1,8 +1,9 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import './VendorDetails.css';
+import Breadcrumb from '../Breadcrumb/Breadcrumb';
 
-function VendorDetails({ vendors, materials }) {
+function VendorDetails({ vendors, materials, breadcrumbItems }) {
   const { id } = useParams(); 
   const vendor = vendors[id];
 
@@ -12,6 +13,7 @@ function VendorDetails({ vendors, materials }) {
 
   return (
     <div>
+      <Breadcrumb/>
       <div className="place-container">
         <img src='../mart.png' alt='icon' className='place-image'/>
       </div>
@@ -40,7 +42,6 @@ function VendorDetails({ vendors, materials }) {
             <div key={material.id} className="materials-box">
               <img src={material.imageUrl} alt={material.item} />
               <h3>{material.item}</h3>
-              <button onClick={() => handleOrderClick(material)}>Order</button>
             </div>
           ))}
         </div>
