@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import './VendorDetails.css';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 
@@ -30,7 +30,9 @@ function VendorDetails({ vendors, materials, breadcrumbItems }) {
               <img src='../location-icon.png' alt='icon' className="shop-icon"/>
               <h5>{vendor.address}</h5>
             </div>
+            <Link to="/vendor/place-order">
             <button className='button-next'>Place Order</button>
+            </Link>
           </div>
         </div>
         <div className="vendor-subtitle">

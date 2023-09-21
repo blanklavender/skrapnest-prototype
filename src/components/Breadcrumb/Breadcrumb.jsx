@@ -13,6 +13,8 @@ const Breadcrumb = () => {
     { path: '/select', label: 'Scrap' },
     { path: '/scrap', label: 'Vendors' },
     { path: detailsPath, label: 'Details' },
+    { path: '/vendor/place-order', label: 'Place Order' },
+    { path: '/vendor/place-order/summary', label: 'Summary' },
   ];
 
   useEffect(() => {

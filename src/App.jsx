@@ -8,6 +8,8 @@ import Aboutus from "./components/Aboutus/Aboutus";
 import Type from "./components/Type/Type";
 import Scrap from "./components/Scrap/Scrap";
 import VendorDetails from "./components/Scrap/VendorDetails";
+import PlaceOrder from "./components/PlaceOrder/PlaceOrder";
+import Summary from "./components/Summary/Summary";
 
 function App() {
   const vendors = [
@@ -73,6 +75,8 @@ function App() {
           <Route path="/select" element={<Type/>}/>
           <Route path="/scrap" element={<Scrap vendors={vendors}/>}/>
           <Route path="/vendor/:id" element={<VendorDetails vendors={vendors} materials={materials}/>}/>
+          <Route path="/vendor/place-order" element={<PlaceOrder/>}/>
+          <Route path="/vendor/place-order/summary" element={<Summary/>}/>
         </Routes>
       </Router>
     </>
