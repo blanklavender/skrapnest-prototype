@@ -37,22 +37,27 @@ function App() {
     {
       id:1,
       item: 'Newspapers',
+      imageUrl: '/groupSkrap.png',
     },
     {
       id:2,
       item: 'Plastic',
+      imageUrl: '/groupSkrap.png',
     },
     {
       id:3,
       item: 'Cartons',
+      imageUrl: '/groupSkrap.png',
     },
     {
       id:4,
       item: 'Iron',
+      imageUrl: '/groupSkrap.png',
     },
     {
       id:5,
       item: 'Wood',
+      imageUrl: '/groupSkrap.png',
     },
   ];
   return (
@@ -66,7 +71,7 @@ function App() {
           <Route path="/aboutus" element={<Aboutus/>}/>
           <Route path="/select" element={<Type/>}/>
           <Route path="/scrap" element={<Scrap vendors={vendors}/>}/>
-          <Route path="/vendor/:id" element={<VendorDetails vendors={vendors}/>}/>
+          <Route path="/vendor/:id" element={<VendorDetails vendors={vendors} materials={materials}/>}/>
         </Routes>
       </Router>
     </>

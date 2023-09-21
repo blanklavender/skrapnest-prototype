@@ -1,6 +1,7 @@
 .place-container{
     max-width: 100%; 
-    height: 400px;
+    max-height: 300px;
+    height: auto;
     overflow: hidden; 
     text-align: center; 
     align-items: center;
@@ -14,16 +15,52 @@
 }
 
 .details-tab{
-    position: absolute;
+    position: relative;
+    display: flex;
+    flex-direction: column;
     margin-top: -30px;
     padding: 30px 10px;
     background-color: rgb(255, 255, 255);
     width: 100%;
-    display: flex;
-    align-items: center;
     border-top-left-radius: 15px;
     border-top-right-radius: 15px;
 }
+
+.vendor-info{
+    display: flex;
+}
+
+.materials-list-container {
+    overflow-x: auto;
+    white-space: nowrap;
+    display: flex;
+  }
+  
+  .materials-list {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .materials-box {
+    width: 200px;
+    text-align: center;
+  }
+  
+  .materials-box img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .materials-box button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
 
 .details-icon-img{
     height: 160px;
@@ -40,3 +77,12 @@
     margin-top: 15px;
 }
 
+@media (min-width: 1280px), (min-width: 768px) {
+    .place-container{
+        width: 100%;
+    }
+    
+    .place-image{
+        width: 100%;
+    }
+  }
