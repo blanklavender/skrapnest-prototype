@@ -1,11 +1,22 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
-import './Summary.css'
+import Modal from '../Summary/Modal';
+import './Summary.css';
 
-const Summary = () => {
+function Summary() {
   const location = useLocation();
   const formData = location.state;
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleConfirmOrder = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
 
   if (!formData) {
     return <div>No data to display.</div>;
@@ -48,11 +59,12 @@ const Summary = () => {
                     <label className="form-label">Message (if any) </label>
                     <h2 className="fdata">{formData.message}</h2>
                 </div>
-                <button type="submit" className='button-next confirm'>CONFIRM</button>
+                <button type="submit" className='button-next confirm' onClick={handleConfirmOrder}>CONFIRM</button>
+                <Modal isOpen={isModalOpen} onClose={handleCloseModal}/>
             </div>
             </div>
         </div>                  
-    </div>
+      </div>
     </div>
   );
 };
