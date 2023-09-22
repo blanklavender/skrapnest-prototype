@@ -49,12 +49,15 @@ const PlaceOrder = () => {
                 </div>
                 <div className="fentity">
                     <label htmlFor="address" className="form-label">Your Address:</label>
-                    <input type="textfield" 
+                    <div className="smessage-box">
+                    <textarea
                     id="address"
                     name="address"
                     value={formData.address}
                     onChange={handleChange}
-                    required/>
+                    className="message-input"
+                    required/>                        
+                    </div>
                 </div>
             </div>
 
@@ -83,14 +86,22 @@ const PlaceOrder = () => {
                     required
                     >
                         <option value="">Select an option</option>
-                        <option value="today">Today</option>
-                        <option value="tomorrow">Tomorrow</option>
-                        <option value="week">This week</option>
+                        <option value="Today">Today</option>
+                        <option value="Tomorrow">Tomorrow</option>
+                        <option value="Week">This week</option>
                     </select>
                 </div>
                 <div className="fentity">
                     <label className="form-label">Message (if any) </label>
-                    <input type="textfield" name='message'/>
+                    <div className="smessage-box">
+                    <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    className="message-input"
+                    />
+                     </div>
                 </div>
                 <button type="submit" className='button-next'>Proceed</button>
             </div>

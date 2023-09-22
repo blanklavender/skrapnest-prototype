@@ -1,0 +1,13 @@
+.fdata{
+    font-weight: 500;
+    font-size: 22px;
+    color: rgb(84, 84, 84);
+}   
+
+.saddress, .semail{
+    width: 85%;
+}
+
+.confirm{
+    margin-left: -3px;
+}
