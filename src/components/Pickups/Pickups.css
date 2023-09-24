@@ -1,0 +1,48 @@
+.pickup-container {
+    display: flex;
+    gap: 30px;
+}
+
+.table-container {
+    width: 100%;
+    padding: 20px;
+}
+
+.order-details{
+    width: 100%;
+    padding: 20px;
+}
+  
+.order-table {
+width: 100%;
+border-collapse: collapse;
+}
+
+.order-table th {
+background-color: #007bff;
+color: white;
+text-align: left;
+padding: 10px;
+}
+
+.order-table td {
+border: 1px solid #ccc;
+padding: 10px;
+}
+
+.selected-row {
+background-color: #f2f2f2;
+}
+
+.status-scheduled {
+color: blue;
+}
+
+.status-completed {
+color: green;
+}
+
+.status-cancelled {
+color: red;
+}
+  
