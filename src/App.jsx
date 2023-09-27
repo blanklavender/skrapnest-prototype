@@ -10,6 +10,7 @@ import Scrap from "./components/Scrap/Scrap";
 import VendorDetails from "./components/Scrap/VendorDetails";
 import PlaceOrder from "./components/PlaceOrder/PlaceOrder";
 import Summary from "./components/Summary/Summary";
+import Signup from "./components/Signup/Signup";
 
 function App() {
   const vendors = [
@@ -69,6 +70,7 @@ function App() {
       <Navbar/>
         <Routes>
           <Route path="/" element={<Home/>}/>
+          <Route path="/signup" element={<Signup/>}/>
           <Route path="/pickups" element={<Pickups/>}/>
           <Route path="/howitworks" element={<Howitworks/>}/>
           <Route path="/aboutus" element={<Aboutus/>}/>
