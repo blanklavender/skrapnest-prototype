@@ -11,6 +11,8 @@ import VendorDetails from "./components/Scrap/VendorDetails";
 import PlaceOrder from "./components/PlaceOrder/PlaceOrder";
 import Summary from "./components/Summary/Summary";
 import Signup from "./components/Signup/Signup";
+import Login from "./components/Login/Login";
+import OrderDetails from "./components/Pickups/OrderDetails";
 
 function App() {
   const vendors = [
@@ -64,6 +66,12 @@ function App() {
     },
   ];
 
+  const data = [
+    { orderId: 1, status: 'scheduled', date: '2023-09-15', details: 'Details for order 1' },
+    { orderId: 2, status: 'completed', date: '2023-09-16', details: 'Details for order 2' },
+    { orderId: 3, status: 'cancelled', date: '2023-09-17', details: 'Details for order 3' },
+  ];
+
   return (
     <>
       <Router>
@@ -71,7 +79,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/signup" element={<Signup/>}/>
-          <Route path="/pickups" element={<Pickups/>}/>
+          <Route path="/login" element={<Login/>}/>
+          <Route path="/pickups" element={<Pickups data={data}/>}/>
           <Route path="/howitworks" element={<Howitworks/>}/>
           <Route path="/aboutus" element={<Aboutus/>}/>
           <Route path="/select" element={<Type/>}/>
@@ -79,6 +88,7 @@ function App() {
           <Route path="/vendor/:id" element={<VendorDetails vendors={vendors} materials={materials}/>}/>
           <Route path="/vendor/place-order" element={<PlaceOrder/>}/>
           <Route path="/vendor/place-order/summary" element={<Summary/>}/>
+          <Route path="/order-details/:orderId" element={<OrderDetails/>}/>
         </Routes>
       </Router>
     </>

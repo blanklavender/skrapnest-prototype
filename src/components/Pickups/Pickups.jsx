@@ -3,13 +3,7 @@ import './Pickups.css';
 import { useNavigate } from 'react-router-dom';
 import OrderDetails from './OrderDetails';
 
-const data = [
-  { orderId: 1, status: 'scheduled', date: '2023-09-15', details: 'Details for order 1' },
-  { orderId: 2, status: 'completed', date: '2023-09-16', details: 'Details for order 2' },
-  { orderId: 3, status: 'cancelled', date: '2023-09-17', details: 'Details for order 3' },
-];
-
-function Pickups() {
+function Pickups({data}) {
 
   const navigate = useNavigate();
   const [selectedRow, setSelectedRow] = useState(null);
@@ -59,8 +53,8 @@ function Pickups() {
   
   return (
     <div>
-      <div className="pick-title">
-        Pickups
+      <div>
+        <h1 className='headingpad fheading'>Pickups</h1>
       </div>
       <div className="pickup-container">
         <div className="table-container">
@@ -95,6 +89,7 @@ function Pickups() {
             </tbody>
           </table>
         </div>
+
         <div className="order-details">
             {selectedRow && windowWidth > 768 && (
             <OrderDetails

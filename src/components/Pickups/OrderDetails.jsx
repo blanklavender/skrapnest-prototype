@@ -1,5 +1,6 @@
 import React from 'react';
 import './OrderDetails.css';
+import { useParams } from 'react-router-dom';
 
 const orderDetailsList = [
   {
@@ -25,19 +26,24 @@ const orderDetailsList = [
   },
 ];
 
-const OrderDetails = ({orderId}) => {
+const OrderDetails = () => {
 
-  const orderDetail = orderDetailsList.find((item) => item.orderId === orderId);
+  const { orderId } = useParams();
+
+  const orderDetail = orderDetailsList.find((item) => item.orderId === parseInt(orderId));
 
   if (!orderDetail) {
     // When the order detail is not found
-    return <div>Order details not found</div>;
+    return (
+    <div>Order details not found</div>
+    );
+
   }
 
   return (
-    <div>
+    <div className='det-container'>
     <div className="order-req">
-        <h2>Your Request</h2>
+        <h2 className='det-heading'>Your Request</h2>
         </div>
         <div className="order-entity">
         <h3 className="req-label">Vendor: </h3>
@@ -55,10 +61,10 @@ const OrderDetails = ({orderId}) => {
           </div>
           <div className="order-entity">
             <h3 className="req-label">Status: </h3>
-            <h3 className="req-data">{orderDetail.status}</h3>
+            <h3 className="completed req-data">{orderDetail.status}</h3>
           </div>
           <div className="feedback-button">
-              <button>Give Feedback</button>
+              <button className='button-next'>Give Feedback</button>
           </div>
           </>
         )}
@@ -70,10 +76,16 @@ const OrderDetails = ({orderId}) => {
           </div>
           <div className="order-entity">
             <h3 className="req-label">Status: </h3>
-            <h3 className="req-data">{orderDetail.status}</h3>
+            {orderDetail.status === 'CANCELLED' && (
+                <h3 className="cancel req-data">{orderDetail.status}</h3>
+            )}
+            {orderDetail.status === 'SCHEDULED' && (
+                <h3 className="schedule req-data">{orderDetail.status}</h3>
+            )}
+            
           </div>
           {orderDetail.status === 'SCHEDULED' && (
-              <button>Cancel Pickup Request</button>
+              <button className='button-next cancel-button'>Cancel Pickup Request</button>
           )}
           </>
         )}

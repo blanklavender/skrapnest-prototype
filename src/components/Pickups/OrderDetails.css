@@ -1,3 +1,55 @@
 .order-entity{
     display: flex;
 }
+
+.det-heading{
+    color: var(--iconic-green);
+    font-size: 30px;
+}
+
+.order-entity{
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.req-label{
+    color: black;
+    font-size: large;
+    margin-bottom: 0;
+    padding-bottom: 4px;
+}
+
+.req-data{
+    font-weight: 600;
+    font-size:x-large;
+    color: black;
+    margin-bottom: 0;
+}
+
+.completed {
+    color: var(--iconic-green);
+}
+
+.cancel{
+    color: red;
+}
+
+.schedule {
+    color: blue;
+}
+
+.cancel-button{
+    background-color: #E74545 !important;
+    margin-top: 10%;
+    margin-left: 0;
+}
+
+.feedback-button .button-next{
+    margin-top: 10%;
+    margin-left: 0;
+}
+
+.det-container{
+    padding: 30px;
+}

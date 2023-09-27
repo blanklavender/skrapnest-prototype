@@ -1,36 +1,19 @@
-.container {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    text-align: center;
-  }
-  
-  input {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-  }
-  
-  button {
-    background-color: #007bff;
-    color: #fff;
-    padding: 10px 20px;
-    border: none;
-    cursor: pointer;
-    border-radius: 5px;
-  }
-  
-  button:hover {
-    background-color: #0056b3;
-  }
+.left-partition{
+  width: 100%;
+}
 
-  .otp-container {
-    gap: 10px;
-  }
+.signin-right-partition{
+  width: 100%;
+}
 
-  .otp-input {
-    min-width: 30px;
-  }
+.otp-container {
+  gap: 10px;
+}
+
+.otp-input {
+  min-width: 50px;
+}
   
+.sign-link{
+  color: #1CBA6D;
+}
