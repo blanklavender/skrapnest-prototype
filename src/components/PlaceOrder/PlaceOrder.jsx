@@ -43,6 +43,7 @@ const PlaceOrder = () => {
                     <input type="email" 
                     id="email"
                     name="email"
+                    pattern="[a-zA-Z0-9._%+-]+@(gmail\.com|hotmail\.com)"
                     value={formData.email}
                     onChange={handleChange}
                     required/>

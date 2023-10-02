@@ -1,12 +1,13 @@
-.Carousel{
-    max-width: 96%;
-    height: 250px;
-    background-color: lightgray;
-    border: black solid 4px;
-    border-radius: 1rem;
-    width: 100%;
-    text-align: center;
-    justify-content: center;
-    margin: 10px auto;
-    padding: 5px;
+.main-slide{
+  padding: 0 20px;
+}
+
+.cimg-container{
+  max-width: 100%; 
+    max-height: 300px;
+    height: auto;
+    overflow: hidden; 
+    text-align: center; 
+    align-items: center;
+    display: flex;
 }
