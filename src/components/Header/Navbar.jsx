@@ -9,16 +9,20 @@ function Navbar() {
     setIsMobileMenuOpen(!isMobileMenuOpen);
   };
 
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <nav className="navbar">
       <div className="logo">
         <img src="/Logo1.png" alt="logo" className='logo-img'/>
       </div>
       <ul className={`menu ${isMobileMenuOpen ? 'active' : ''}`}>
-        <li><Link to="/">HOME</Link></li>
-        <li><Link to="/pickups">PICKUPS</Link></li>
-        <li><Link to="/howitworks">HOW IT WORKS</Link></li>
-        <li><Link to="/aboutus">ABOUT US</Link></li>
+        <li><Link to="/" onClick={closeMobileMenu}>HOME</Link></li>
+        <li><Link to="/pickups" onClick={closeMobileMenu}>PICKUPS</Link></li>
+        <li><Link to="/howitworks" onClick={closeMobileMenu}>HOW IT WORKS</Link></li>
+        <li><Link to="/aboutus" onClick={closeMobileMenu}>ABOUT US</Link></li>
       </ul>
       <div className="mobile-menu-toggle" onClick={toggleMobileMenu}>
         <div className={`bar ${isMobileMenuOpen ? 'open' : ''}`}></div>
