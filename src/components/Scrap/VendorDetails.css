@@ -34,6 +34,7 @@
     overflow-x: auto;
     white-space: nowrap;
     display: flex;
+    margin: 0 10px;
   }
   
   .materials-list {
@@ -44,6 +45,10 @@
   
   .materials-box {
     width: 200px;
+    left: -10px;
+    right:0px;
+    position: relative;
+    height: auto;
     text-align: center;
   }
   
@@ -65,6 +70,13 @@
 .vendor-data .button-next{
     margin-left: -5px;
     margin-top: 15px;
+}
+
+.vendor-subtitle{
+    font-weight: 600;
+    font-size: 18px;
+    margin-left: 20px;
+    margin-top: 20px;
 }
 
 @media (min-width: 1280px), (min-width: 768px) {
