@@ -6,6 +6,10 @@
   width: 100%;
 }
 
+.signin-name{
+  max-width: 70%;
+}
+
 .otp-container {
   gap: 10px;
 }

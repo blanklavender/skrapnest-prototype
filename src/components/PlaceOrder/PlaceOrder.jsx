@@ -46,6 +46,7 @@ const PlaceOrder = () => {
                     pattern="[a-zA-Z0-9._%+-]+@(gmail\.com|hotmail\.com)"
                     value={formData.email}
                     onChange={handleChange}
+                    className='po-input'
                     required/>
                 </div>
                 <div className="fentity">

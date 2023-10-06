@@ -37,17 +37,24 @@
     font-weight: 500;
 }
 
-input, select{
+.po-input {
     max-width: 85%;
     padding: 10px; 
     font-size: 16px; 
     border: 1px solid #ccc; 
     border-radius: 4px; 
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 10px;
+    
 }
 
-input{
-    margin-bottom: 10px;
+.fentity select{
+    max-width: 85%;
+    padding: 10px; 
+    font-size: 16px; 
+    border: 1px solid #ccc; 
+    border-radius: 4px; 
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
 }
 
 textarea[name='address']{

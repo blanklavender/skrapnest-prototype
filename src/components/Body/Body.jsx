@@ -12,7 +12,7 @@ function Body() {
           <h1>made easy</h1>
         </div>
       </div>
-      <div className="right-partition">
+      <div className="bod-right-partition">
         <h2>Select your location</h2>
         <form>
           <select>
