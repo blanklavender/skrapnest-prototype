@@ -106,12 +106,13 @@ const Signup = () => {
                 disableDropdown='true'
                 countryCodeEditable={false}
                 onChange={setPhone}
+                searchClass="phone-input"
                 />
             </div>
 
             <button
             onClick={onSignup}
-            className='button-next'
+            className='send-otp-button'
             >
             {loading && (
               <CgSpinner size={20} className="mt-1 animate-spin" />
