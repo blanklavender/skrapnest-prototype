@@ -2,9 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './Type.css'
 import MyCarousel from '../MyCarousel/MyCarousel';
+import LocButton from '../LocButton/LocButton';
 
 
-const Type = () => {
+const Type = ({selectedSubArea}) => {
   return (
     <>
     <MyCarousel/>
@@ -13,7 +14,10 @@ const Type = () => {
           <h1>What are you looking to sell?</h1>
           <h3>Choose from a wide variety of items</h3>
         </div>
-        <div className="location-drop"></div>
+        <div className="location-drop">
+          <LocButton/>
+          <h1>{selectedSubArea}</h1>
+        </div>
 
         <div className="option-container">
           <Link className='link' to="/scrap">

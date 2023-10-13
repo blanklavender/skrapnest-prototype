@@ -14,7 +14,7 @@ const Signup = () => {
   const [otp, setOtp] = useState('');
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [showOTP, setShowOTP] = useState(true);
+  const [showOTP, setShowOTP] = useState(false);
 
   function onCaptchVerify(){
     if(!window.recaptchaVerifier){

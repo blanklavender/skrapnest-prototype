@@ -6,7 +6,7 @@ import { db } from "../../config/firebase";
 import { getDocs, collection } from 'firebase/firestore';
 
 
-function Body() {
+function Body({onPlaceSubmit}) {
 
   const [cityAList, setCityAList] = useState([]);
   const [cityBList, setCityBList] = useState([]);
@@ -22,9 +22,9 @@ function Body() {
         snapshot.forEach((doc) => {
           const data = doc.data();
           if (data.city === 'Mumbai') {
-            setCityAList((prevSet) => new Set([...prevSet, data.name])); // Add to Set
+            setCityAList((prevSet) => new Set([...prevSet, data.name])); 
           } else if (data.city === 'Navi Mumbai') {
-            setCityBList((prevSet) => new Set([...prevSet, data.name])); // Add to Set
+            setCityBList((prevSet) => new Set([...prevSet, data.name])); 
           }
         });
       } catch (error) {
@@ -43,6 +43,10 @@ function Body() {
   const handleSubAreaChange = (e) => {
     const selectedSubArea = e.target.value;
     setSelectedSubArea(selectedSubArea);
+  }
+
+  const handleSubAreaPass = () => {
+    onPlaceSubmit(selectedSubArea);
   }
 
   const MumbaiList = [...cityAList];
@@ -95,6 +99,7 @@ function Body() {
           type="submit" 
           className='button-next'
           disabled= {!selectedCity || !selectedSubArea}
+          onClick={handleSubAreaPass}
           >Next</button>
           </Link>
         </form>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Navbar from "./components/Header/Navbar";
 import Home from "./components/Body/Body"; 
@@ -72,18 +72,24 @@ function App() {
     { orderId: 3, status: 'cancelled', date: '2023-09-17', details: 'Details for order 3' },
   ];
 
+  const [selectedSubArea, setSelectedSubArea] = useState('');
+
+  const handleAreaChange = (selectedSubArea) => {
+    setSelectedSubArea(selectedSubArea);
+  }
+
   return (
     <>
       <Router>
       <Navbar/>
         <Routes>
-          <Route path="/" element={<Home/>}/>
+          <Route path="/" element={<Home onPlaceSubmit={handleAreaChange}/>}/>
           <Route path="/signup" element={<Signup/>}/>
           <Route path="/login" element={<Login/>}/>
           <Route path="/pickups" element={<Pickups data={data}/>}/>
           <Route path="/howitworks" element={<Howitworks/>}/>
           <Route path="/aboutus" element={<Aboutus/>}/>
-          <Route path="/select" element={<Type/>}/>
+          <Route path="/select" element={<Type selectedSubArea={selectedSubArea}/>}/>
           <Route path="/scrap" element={<Scrap vendors={vendors}/>}/>
           <Route path="/vendor/:id" element={<VendorDetails vendors={vendors} materials={materials}/>}/>
           <Route path="/vendor/place-order" element={<PlaceOrder/>}/>

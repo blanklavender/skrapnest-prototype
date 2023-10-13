@@ -2,6 +2,7 @@ import React from 'react';
 import MyCarousel from '../MyCarousel/MyCarousel';
 import VendorList from './VendorList';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
+import LocButton from '../LocButton/LocButton';
 
 function Scrap({vendors}) {
   return (
