@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { db } from "../../config/firebase";
 import { getDocs, collection } from 'firebase/firestore';
 import { useDispatch } from 'react-redux';
-import { setArea } from '../../redux/actions';
+import { setArea, setMumbaiList, setNaviMumbaiList } from '../../redux/actions';
 
 
 function Body() {
@@ -50,8 +50,14 @@ function Body() {
     dispatch(setArea(selectedSubArea));
   }
 
-  const MumbaiList = [...cityAList];
-  const NaviMumbaiList = [...cityBList];
+
+    const mumbaiList = [...cityAList];
+    const naviMumbaiList = [...cityBList];
+  
+  const handleListValues = () => {
+    dispatch(setMumbaiList(mumbaiList))
+    dispatch(setNaviMumbaiList(naviMumbaiList))
+  }
 
   return (
     <div className="page-container">
@@ -74,7 +80,7 @@ function Body() {
             <>
               <select onChange={handleSubAreaChange}>
                 <option value="">Choose your area</option>
-                {MumbaiList.map((item, index) => (
+                {mumbaiList.map((item, index) => (
                   <option key={index} value={item}>
                     {item}
                   </option>
@@ -86,7 +92,7 @@ function Body() {
             <>
               <select onChange={handleSubAreaChange}>
                 <option value="">Choose your area</option>
-                {NaviMumbaiList.map((item, index) => (
+                {naviMumbaiList.map((item, index) => (
                   <option key={index} value={item}>
                     {item}
                   </option>
@@ -99,6 +105,7 @@ function Body() {
           <button 
           type="submit" 
           className='button-next'
+          onClick={handleListValues}
           disabled= {!selectedCity || !selectedSubArea}
           >Next</button>
           </Link>

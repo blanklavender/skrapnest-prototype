@@ -4,3 +4,12 @@ export const setArea = (data) => ({
     payload: data,
     });
   
+export const setMumbaiList = (mumbaiList) => ({
+    type: 'SET_MLIST',
+    payload: mumbaiList,
+    });
+
+export const setNaviMumbaiList = (naviMumbaiList) => ({
+    type: 'SET_NMLIST',
+    payload: naviMumbaiList,
+    });

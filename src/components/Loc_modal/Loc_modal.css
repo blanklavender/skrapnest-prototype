@@ -1,0 +1,21 @@
+.place-buttons{
+    display: flex;
+}
+
+.loc-button-modal{
+    width: 200px;
+}
+
+.list-list{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+    margin-top: 10px;
+    height: 200px;
+    overflow-y: auto;
+}
+
+.place-button{
+    width: 95%;
+}

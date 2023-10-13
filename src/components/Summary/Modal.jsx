@@ -12,7 +12,7 @@ function Modal({ isOpen, onClose }) {
         <img className="modal-tick" src="/tick-1.png"  alt="tick"/>
         <h2 className='modal-subtitle'>Scrap pickup booked</h2>
         <Link to="/pickups">
-            <button onClick={onClose}>OKAY</button>
+            <button className='modal-button' onClick={onClose}>OKAY</button>
         </Link>
       </div>
     </div>
