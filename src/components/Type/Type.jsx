@@ -12,12 +12,14 @@ const Type = () => {
     <>
     <MyCarousel/>
       <div className='type-body'>
-        <div className="title-quote">
-          <h1>What are you looking to sell?</h1>
-          <h3>Choose from a wide variety of items</h3>
-        </div>
-        <div className="location-drop">
-          <LocButton />
+        <div className="type-header">
+          <div className="title-quote">
+            <h1>What are you looking to sell?</h1>
+            <h3>Choose from a wide variety of items</h3>
+          </div>
+          <div className="location-drop">
+            <LocButton />
+          </div>
         </div>
 
         <div className="option-container">
