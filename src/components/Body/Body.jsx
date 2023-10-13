@@ -4,14 +4,18 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { db } from "../../config/firebase";
 import { getDocs, collection } from 'firebase/firestore';
+import { useDispatch } from 'react-redux';
+import { setArea } from '../../redux/actions';
 
 
-function Body({onPlaceSubmit}) {
+function Body() {
 
   const [cityAList, setCityAList] = useState([]);
   const [cityBList, setCityBList] = useState([]);
   const [selectedCity, setSelectedCity] = useState('');
   const [selectedSubArea, setSelectedSubArea] = useState('');
+
+  const dispatch = useDispatch();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -43,10 +47,7 @@ function Body({onPlaceSubmit}) {
   const handleSubAreaChange = (e) => {
     const selectedSubArea = e.target.value;
     setSelectedSubArea(selectedSubArea);
-  }
-
-  const handleSubAreaPass = () => {
-    onPlaceSubmit(selectedSubArea);
+    dispatch(setArea(selectedSubArea));
   }
 
   const MumbaiList = [...cityAList];
@@ -99,7 +100,6 @@ function Body({onPlaceSubmit}) {
           type="submit" 
           className='button-next'
           disabled= {!selectedCity || !selectedSubArea}
-          onClick={handleSubAreaPass}
           >Next</button>
           </Link>
         </form>

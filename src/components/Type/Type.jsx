@@ -5,7 +5,9 @@ import MyCarousel from '../MyCarousel/MyCarousel';
 import LocButton from '../LocButton/LocButton';
 
 
-const Type = ({selectedSubArea}) => {
+
+const Type = () => {
+
   return (
     <>
     <MyCarousel/>
@@ -15,8 +17,7 @@ const Type = ({selectedSubArea}) => {
           <h3>Choose from a wide variety of items</h3>
         </div>
         <div className="location-drop">
-          <LocButton/>
-          <h1>{selectedSubArea}</h1>
+          <LocButton />
         </div>
 
         <div className="option-container">

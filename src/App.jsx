@@ -13,6 +13,8 @@ import Summary from "./components/Summary/Summary";
 import Signup from "./components/Signup/Signup";
 import Login from "./components/Login/Login";
 import OrderDetails from "./components/Pickups/OrderDetails";
+import { Provider } from "react-redux";
+import store from './redux/store';
 
 function App() {
   const vendors = [
@@ -72,24 +74,19 @@ function App() {
     { orderId: 3, status: 'cancelled', date: '2023-09-17', details: 'Details for order 3' },
   ];
 
-  const [selectedSubArea, setSelectedSubArea] = useState('');
-
-  const handleAreaChange = (selectedSubArea) => {
-    setSelectedSubArea(selectedSubArea);
-  }
-
   return (
     <>
+    <Provider store={store}>
       <Router>
       <Navbar/>
         <Routes>
-          <Route path="/" element={<Home onPlaceSubmit={handleAreaChange}/>}/>
+          <Route path="/" element={<Home/>}/>
           <Route path="/signup" element={<Signup/>}/>
           <Route path="/login" element={<Login/>}/>
           <Route path="/pickups" element={<Pickups data={data}/>}/>
           <Route path="/howitworks" element={<Howitworks/>}/>
           <Route path="/aboutus" element={<Aboutus/>}/>
-          <Route path="/select" element={<Type selectedSubArea={selectedSubArea}/>}/>
+          <Route path="/select" element={<Type/>}/>
           <Route path="/scrap" element={<Scrap vendors={vendors}/>}/>
           <Route path="/vendor/:id" element={<VendorDetails vendors={vendors} materials={materials}/>}/>
           <Route path="/vendor/place-order" element={<PlaceOrder/>}/>
@@ -97,6 +94,7 @@ function App() {
           <Route path="/order-details/:orderId" element={<OrderDetails/>}/>
         </Routes>
       </Router>
+    </Provider>
     </>
   );
 }
