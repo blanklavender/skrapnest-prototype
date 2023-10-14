@@ -50,9 +50,8 @@ function Body() {
     dispatch(setArea(selectedSubArea));
   }
 
-
-    const mumbaiList = [...cityAList];
-    const naviMumbaiList = [...cityBList];
+  const mumbaiList = [...cityAList];
+  const naviMumbaiList = [...cityBList];
   
   const handleListValues = () => {
     dispatch(setMumbaiList(mumbaiList))

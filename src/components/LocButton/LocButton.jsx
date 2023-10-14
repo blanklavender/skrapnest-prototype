@@ -1,6 +1,5 @@
 import React from 'react';
 import { useState } from 'react';
-import { Modal, Button, Dropdown } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import './LocButton.css'
 import Loc_modal from '../Loc_modal/Loc_modal'

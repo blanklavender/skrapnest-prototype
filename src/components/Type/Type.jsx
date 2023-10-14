@@ -25,7 +25,6 @@ const Type = () => {
         } else {
           setVendorsAvailable(false);
         }
-        console.log(vendorsAvailable);
       } catch (error) {
         console.error('Error checking vendors:', error);
       }
