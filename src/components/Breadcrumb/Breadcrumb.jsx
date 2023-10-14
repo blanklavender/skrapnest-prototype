@@ -7,13 +7,13 @@ const Breadcrumb = () => {
   const location = useLocation();
   const params = useParams();
   const [breadcrumbTrail, setBreadcrumbTrail] = useState([]);
-  const [detailsPath, setDetailsPath] = useState(`/vendor/${params.id}`);
+  const [detailsPath, setDetailsPath] = useState(`/vendor/${params.vendorid}`);
 
   const breadcrumbItems = [
     { path: '/select', label: 'Scrap' },
     { path: '/scrap', label: 'Vendors' },
     { path: detailsPath, label: 'Details' },
-    { path: '/vendor/place-order', label: 'Place Order' },
+    { path: `/vendor/${params.vendorid}/place-order`, label: 'Place Order' },
     { path: '/vendor/place-order/summary', label: 'Summary' },
   ];
 

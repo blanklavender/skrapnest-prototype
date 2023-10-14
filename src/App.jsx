@@ -66,8 +66,8 @@ function App() {
           <Route path="/aboutus" element={<Aboutus/>}/>
           <Route path="/select" element={<Type/>}/>
           <Route path="/scrap" element={<Scrap/>}/>
-          <Route path="/vendor/:id" element={<VendorDetails materials={materials}/>}/>
-          <Route path="/vendor/place-order" element={<PlaceOrder/>}/>
+          <Route path="/vendor/:vendorid" element={<VendorDetails materials={materials}/>}/>
+          <Route path="/vendor/:vendorid/place-order" element={<PlaceOrder/>}/>
           <Route path="/vendor/place-order/summary" element={<Summary/>}/>
           <Route path="/order-details/:orderId" element={<OrderDetails/>}/>
         </Routes>
