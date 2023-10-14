@@ -10,9 +10,11 @@ const PlaceOrder = () => {
     const [vendorData, setVendorData] = useState();
 
     const [formData, setFormData] = useState({
-        email: '',
-        address: '',
-        kgRange: '',
+        email: "",
+        address: "",
+        kgRange: "",
+        message: "",
+        sellTime: "",
     });
 
     useEffect(() => {
@@ -108,9 +110,9 @@ const PlaceOrder = () => {
                     required
                     >
                         <option value="">Select range</option>
-                        <option value="15-20">15 - 20kgs</option>
-                        <option value="20-25">20 - 25kgs</option>
-                        <option value="25-more">25kgs or more</option>
+                        <option value="15-20kgs">15 - 20kgs</option>
+                        <option value="20-25kgs">20 - 25kgs</option>
+                        <option value="25kgs-more">25kgs or more</option>
                     </select>
                 </div>
                 <div className='fentity'>

@@ -3,15 +3,45 @@ import { useLocation, useParams } from 'react-router-dom';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import Modal from '../Summary/Modal';
 import './Summary.css';
+import { v4 as uuidv4 } from 'uuid';
+import { getFirestore, collection, setDoc, doc } from "firebase/firestore";
 
 function Summary() {
   const location = useLocation();
   const formData = location.state;
   const { vendorid } = useParams;
+  const currentDate = new Date().toISOString().split('T')[0];
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleConfirmOrder = () => {
+
+    const addOrder = async () => {
+
+      const db = getFirestore();
+      const docRef = doc(db, "sk_orders2", customDocId);
+
+      const data = {
+        OrderId: customDocId,
+        address: formData.address,
+        date: currentDate,
+        message: formData.message,
+        range: formData.kgRange,
+        sellTime: formData.sellTime,
+      };
+
+      console.log(data);
+
+      setDoc(docRef, data)
+        .then(() => {
+            console.log("Document has been added successfully");
+        })
+        .catch(error => {
+          console.log(error);
+      })
+    };
+    
+    addOrder();
     setIsModalOpen(true);
   };
 
@@ -22,6 +52,14 @@ function Summary() {
   if (!formData) {
     return <div>No data to display.</div>;
   }
+
+  function generateCustomDocId() {
+    const uuid = uuidv4();
+    return `${currentDate}.${uuid}`;
+  }
+
+  var customDocId = generateCustomDocId();
+
 
   return (
     <div>
@@ -36,6 +74,7 @@ function Summary() {
                 <div className="fvendor">
                     <label className="form-label">Selected Vendor:</label>
                     <h2 className="fvendor-name">{formData.vendor}</h2>
+                    <h2 className="fvendor-name">{customDocId}</h2>
                 </div>
                 <div className="fentity">
                     <label htmlFor="email" className="form-label">Your Email-ID:</label>
