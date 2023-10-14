@@ -42,7 +42,7 @@ function MyCarousel() {
   }, []);
   
   return (
-    <div>
+    <div className='carousel-container'>
       <Carousel
       className='main-slide'
       showThumbs={false}

@@ -62,7 +62,7 @@ h3{
   padding: 20px;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 936px) {
   .option-container {
     flex-direction: column;
     align-items: center;

@@ -30,6 +30,7 @@ function VendorList() {
   }, []);
 
   return (
+    <div className="vendor-page-container">
     <div className="vendor-list">
         {vendors.map((vendor, index) => (
         <Link key={vendor.id} to={`/vendor/${vendor.id}`}>
@@ -38,13 +39,15 @@ function VendorList() {
             <h3>{vendor.name}</h3>
             <div className="vendor-place">
               <img src='shop-icon.png' alt='icon' className="shop-icon"/>
-              <h5>{vendor.shopName}</h5>
+              <div className="card-shop-name">
+                <h5>{vendor.shopName}</h5>
+              </div>
             </div>
           </div>
         </Link>
       ))}
     </div>
-
+  </div>
   );
 }
 

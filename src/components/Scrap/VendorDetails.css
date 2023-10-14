@@ -79,7 +79,7 @@
     margin-top: 20px;
 }
 
-@media (min-width: 1280px), (min-width: 768px) {
+@media (min-width: 1280px), (min-width: 936px) {
     .place-container{
         width: 100%;
     }
