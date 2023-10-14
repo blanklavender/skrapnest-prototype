@@ -1,15 +1,40 @@
-import React, {useState} from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, {useState, useEffect} from 'react';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import './PlaceOrder.css';
+import { useNavigate, useParams } from 'react-router-dom';
+import { getDoc, doc, getFirestore } from 'firebase/firestore';
 
 const PlaceOrder = () => {
     const navigate = useNavigate();
+    const { vendorid } = useParams();
+    const [vendorData, setVendorData] = useState();
+
     const [formData, setFormData] = useState({
         email: '',
         address: '',
         kgRange: '',
     });
+
+    useEffect(() => {
+        const fetchVendor = async () => {
+          try {
+            const db = getFirestore();
+            const docRef = doc(db, "vendors", vendorid);
+            const docSnap = await getDoc(docRef);
+    
+            if(docSnap.exists()) {
+              setVendorData(docSnap.data());
+            } else {
+                console.log("Vendor not found");
+            }
+    
+          } 
+          catch (error) {
+            console.error('Error fetching data: ', error);
+          }
+        };
+        fetchVendor();
+      },[vendorid]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -21,7 +46,11 @@ const PlaceOrder = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        navigate('/vendor/place-order/summary', { state: formData });
+        const updatedFormData = {
+            ...formData,
+            vendor: vendorData ? vendorData.name : '', 
+          };
+        navigate(`/vendor/${vendorid}/place-order/summary`, { state: updatedFormData });
     };
 
   return (
@@ -36,7 +65,12 @@ const PlaceOrder = () => {
             <div className="form-left">
                 <div className="fvendor">
                     <label className="form-label">Selected Vendor:</label>
-                    <h2 className="fvendor-name">Jagdish Patel</h2>
+                    {
+                        vendorData? 
+                        (<h2 className="fvendor-name">{vendorData.name}</h2>)
+                        :
+                        (<p>Loading...</p>)
+                    }
                 </div>
                 <div className="fentity">
                     <label htmlFor="email" className="form-label">Your Email-ID:</label>
@@ -74,8 +108,9 @@ const PlaceOrder = () => {
                     required
                     >
                         <option value="">Select range</option>
-                        <option value="2-10">2-10</option>
-                        <option value="11-20">11-20</option>
+                        <option value="15-20">15 - 20kgs</option>
+                        <option value="20-25">20 - 25kgs</option>
+                        <option value="25-more">25kgs or more</option>
                     </select>
                 </div>
                 <div className='fentity'>
@@ -88,9 +123,8 @@ const PlaceOrder = () => {
                     required
                     >
                         <option value="">Select an option</option>
-                        <option value="Today">Today</option>
-                        <option value="Tomorrow">Tomorrow</option>
-                        <option value="Week">This week</option>
+                        <option value="Immediately">Immediately</option>
+                        <option value="Within-2-3-days">Within 2-3 days</option>
                     </select>
                 </div>
                 <div className="fentity">

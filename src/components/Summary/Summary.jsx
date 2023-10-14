@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import Modal from '../Summary/Modal';
 import './Summary.css';
@@ -7,6 +7,7 @@ import './Summary.css';
 function Summary() {
   const location = useLocation();
   const formData = location.state;
+  const { vendorid } = useParams;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -34,7 +35,7 @@ function Summary() {
             <div className="form-left">
                 <div className="fvendor">
                     <label className="form-label">Selected Vendor:</label>
-                    <h2 className="fvendor-name">Jagdish Patel</h2>
+                    <h2 className="fvendor-name">{formData.vendor}</h2>
                 </div>
                 <div className="fentity">
                     <label htmlFor="email" className="form-label">Your Email-ID:</label>
@@ -57,7 +58,16 @@ function Summary() {
                 </div>
                 <div className="fentity">
                     <label className="form-label">Message (if any) </label>
-                    <h2 className="fdata">{formData.message}</h2>
+                    {
+                      formData.message ? 
+                      (
+                        <h2 className="fdata">{formData.message}</h2>
+                      )
+                      :
+                      (
+                        <h2 className="fdata">-</h2>
+                      )
+                    }
                 </div>
                 <button type="submit" className='button-next confirm' onClick={handleConfirmOrder}>CONFIRM</button>
                 <Modal isOpen={isModalOpen} onClose={handleCloseModal}/>

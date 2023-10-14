@@ -68,7 +68,7 @@ function App() {
           <Route path="/scrap" element={<Scrap/>}/>
           <Route path="/vendor/:vendorid" element={<VendorDetails materials={materials}/>}/>
           <Route path="/vendor/:vendorid/place-order" element={<PlaceOrder/>}/>
-          <Route path="/vendor/place-order/summary" element={<Summary/>}/>
+          <Route path="/vendor/:vendorid/place-order/summary" element={<Summary/>}/>
           <Route path="/order-details/:orderId" element={<OrderDetails/>}/>
         </Routes>
       </Router>
