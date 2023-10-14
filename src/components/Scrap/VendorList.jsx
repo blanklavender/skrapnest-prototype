@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import './VendorList.css';
 import { db } from "../../config/firebase";
-import { getDocs, collection } from 'firebase/firestore';
+import { getDocs, collection, query, where, getFirestore } from 'firebase/firestore';
+import { useDispatch } from 'react-redux';
+import { setVendorID } from '../../redux/actions';
 
 function VendorList() {
 
-  const [vendors, setVendors] = useState([])
+  const [vendors, setVendors] = useState([]);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   useEffect(() => {
 
@@ -26,16 +30,32 @@ function VendorList() {
         console.error('Error fetching vendors:', error);
       }
     };
+
     fetchVendors();
+
   }, []);
+
+  const handleCardClick = async (vendor) => {
+    const db = getFirestore();
+    const vendorsRef = collection(db,'vendors');
+    const q = query(vendorsRef, where('name', '==', vendor.name));
+    const docSnap = await getDocs(q);
+
+    docSnap.forEach((doc) => {
+      const vendorId = doc.id;
+      dispatch(setVendorID(vendorId)); 
+      navigate(`/vendor/${vendorId}`);
+    });
+
+  }
 
   return (
     <div className="vendor-page-container">
     <div className="vendor-list">
         {vendors.map((vendor, index) => (
-        <Link key={vendor.id} to={`/vendor/${vendor.id}`}>
-          <div key={index} className="vendor-card">
+          <div key={index} className="vendor-card" onClick={() => handleCardClick(vendor)}>
             <img src='/man.png' alt={vendor.name} />
+            <h1>{vendor.id}</h1>
             <h3>{vendor.name}</h3>
             <div className="vendor-place">
               <img src='shop-icon.png' alt='icon' className="shop-icon"/>
@@ -44,7 +64,6 @@ function VendorList() {
               </div>
             </div>
           </div>
-        </Link>
       ))}
     </div>
   </div>

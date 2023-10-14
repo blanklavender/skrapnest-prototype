@@ -17,29 +17,7 @@ import { Provider } from "react-redux";
 import store from './redux/store';
 
 function App() {
-  const vendors = [
-    {
-      id:1,
-      name: 'Jagdish Patel',
-      place: 'Nakoda Old Paper Mart',
-      imageURL: 'man.png',
-      address: 'Bhimashankar CHS, Sector 19, Shop No. 7, Nerul East, Navi Mumbai',
-    },
-    {
-      id:2,
-      name: 'Jagdish Patel',
-      place: 'Nakoda Old Paper Mart',
-      imageURL: 'man.png',
-      address: 'Bhimashankar CHS, Sector 19, Shop No. 7, Nerul East, Navi Mumbai',
-    },
-    {
-      id:3,
-      name: 'Jagdish Patel',
-      place: 'Nakoda Old Paper Mart',
-      imageURL: 'man.png',
-      address: 'Bhimashankar CHS, Sector 19, Shop No. 7, Nerul East, Navi Mumbai',
-    }
-  ];
+  
   const materials = [
     {
       id:1,
@@ -87,8 +65,8 @@ function App() {
           <Route path="/howitworks" element={<Howitworks/>}/>
           <Route path="/aboutus" element={<Aboutus/>}/>
           <Route path="/select" element={<Type/>}/>
-          <Route path="/scrap" element={<Scrap vendors={vendors}/>}/>
-          <Route path="/vendor/:id" element={<VendorDetails vendors={vendors} materials={materials}/>}/>
+          <Route path="/scrap" element={<Scrap/>}/>
+          <Route path="/vendor/:id" element={<VendorDetails materials={materials}/>}/>
           <Route path="/vendor/place-order" element={<PlaceOrder/>}/>
           <Route path="/vendor/place-order/summary" element={<Summary/>}/>
           <Route path="/order-details/:orderId" element={<OrderDetails/>}/>

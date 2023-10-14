@@ -13,3 +13,8 @@ export const setNaviMumbaiList = (naviMumbaiList) => ({
     type: 'SET_NMLIST',
     payload: naviMumbaiList,
     });
+
+export const setVendorID = (vendorid) => ({
+    type: 'SET_VID',
+    payload: vendorid,
+})

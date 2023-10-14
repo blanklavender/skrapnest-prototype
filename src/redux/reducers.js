@@ -2,6 +2,7 @@ const initialState = {
     subArea: null,
     mumbaiList: [],
     naviMumbaiList: [],
+    vendorID: null,
   };
   
   const rootReducer = (state = initialState, action) => {
@@ -12,6 +13,8 @@ const initialState = {
         return {...state, mumbaiList: action.payload};
       case 'SET_NMLIST':
         return {...state, naviMumbaiList: action.payload};
+      case 'SET_VID':
+        return {...state, vendorID: action.payload};
       default:
         return state;
     }
