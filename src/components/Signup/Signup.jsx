@@ -1,10 +1,12 @@
-import { CgSpinner } from "react-icons/cg";
-import React, { useState, useRef } from 'react';
+import { FaSpinner } from "react-icons/fa";
+import './loading.css';
+import React, { useState } from 'react';
 import OtpInput from 'react-otp-input';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import './Signup.css';
 import { auth, db } from '../../config/firebase';
+import { serverTimestamp } from "firebase/firestore";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
 import { useAuth } from "../../hooks/useAuth";
 import { toast, Toaster } from "react-hot-toast";
@@ -36,7 +38,7 @@ const Signup = ({ title }) => {
     }, 10000); // 10 seconds in milliseconds
   };
 
-  function onCaptchaVerify() {
+  const onCaptchaVerify = () => {
     if (!window.recaptchaVerifier) {
       window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
         'size': 'invisible',
@@ -44,10 +46,19 @@ const Signup = ({ title }) => {
           handlePhoneAuth();
         },
         'expired-callback': () => {},
-      },
-      auth);
+      }, auth);
+      
+      // Verify the reCAPTCHA
+      window.recaptchaVerifier.verify()
+        .then((widgetId) => {
+          // Successfully verified
+        })
+        .catch((error) => {
+          // Handle error
+          console.error("reCAPTCHA verification error:", error);
+        });
     }
-  }
+  };
 
   const handlePhoneAuth = async () => {
     setLoading(true);
@@ -65,36 +76,49 @@ const Signup = ({ title }) => {
       startCountdown();
       toast.success("OTP sent successfully!");
     } catch (error) {
-      console.error(error);
+      if (error.code === "auth/too-many-requests") {
+        toast.error("Too many sign-up events. Please try again later.");
+      } else {
+        console.error(error);
+      }
       setLoading(false);
     }
   };
 
   const handleVerifyOTP = async () => {
     setLoading(true);
+    setCountdown(0);
+    setResendDisabled(true);
 
     try {
       await window.confirmationResult.confirm(otp);
 
       // User is signed in at this point
       const user = auth.currentUser;
+      const timestamp =  serverTimestamp();
 
-      // Register user's information in the database (You can uncomment and adjust this as needed)
-      const userData = {
-        uid: user.uid,
-        phoneNumber: user.phoneNumber,
-        name: name, // Add the user's name here
-      };
-      
-      console.log(userData);
-      
-      await db.collection("users").doc(user.uid).set(userData);
+      if (title === 'Signup') {
+        // Register user's information in the database
+        const userData = {
+          joinedOn: FieldValue.serverTimestamp(),
+          phoneNumber: user.phoneNumber,
+          name: name, 
+          userId: user.uid,
+        };
+  
+        // Log the user data for debugging
+        console.log(userData);
+  
+        // Save user data to the database
+        await db.collection("users").doc(user.uid).set(userData);
+      }
 
       setLoading(false);
       navigate("/scrap");
     } catch (error) {
-      console.error(error);
+      console.log(error);
       setLoading(false);
+      setResendDisabled(false); 
     }
   };
 
@@ -176,7 +200,10 @@ const Signup = ({ title }) => {
                 disabled={resendDisabled}
               >
                 {loading && (
-                  <CgSpinner size={20} className="mt-1 animate-spin" />
+                  <div className="spinner-container">
+                    <div className="loading-spinner">
+                    </div>
+                  </div>  
                 )}
                 Send OTP via SMS
                 {resendDisabled && (
