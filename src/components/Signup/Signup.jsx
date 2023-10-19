@@ -87,7 +87,6 @@ const Signup = ({ title }) => {
 
   const handleVerifyOTP = async () => {
     setLoading(true);
-    setCountdown(0);
     setResendDisabled(true);
 
     try {
@@ -132,6 +131,7 @@ const Signup = ({ title }) => {
     signOut(auth)
       .then(() => {
         navigate("/login");
+        setShowOTP(false);
       })
       .catch((error) => {
         console.error("Logout error:", error);
@@ -150,6 +150,7 @@ const Signup = ({ title }) => {
           </div>
         </div>
         <div className="signin-right-partition">
+          <div className="right-box">
           <div id="recaptcha-container"></div>
           {auth.currentUser ? (
             <>
@@ -196,7 +197,7 @@ const Signup = ({ title }) => {
 
               <button
                 onClick={handlePhoneAuth}
-                className="send-otp-button"
+                className="send-otp"
                 disabled={resendDisabled}
               >
                 {loading && (
@@ -249,6 +250,7 @@ const Signup = ({ title }) => {
               </div>
             </>
           )}
+        </div>
         </div>
       </div>
     </div>

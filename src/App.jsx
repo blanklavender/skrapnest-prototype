@@ -11,7 +11,6 @@ import VendorDetails from "./components/Scrap/VendorDetails";
 import PlaceOrder from "./components/PlaceOrder/PlaceOrder";
 import Summary from "./components/Summary/Summary";
 import Signup from "./components/Signup/Signup";
-import Login from "./components/Login/Login";
 import OrderDetails from "./components/Pickups/OrderDetails";
 import { Provider } from "react-redux";
 import { PersistGate } from 'redux-persist/integration/react';

@@ -37,6 +37,10 @@
     text-align: center;
     align-items: center;
   }
+
+  .menu li:hover {
+    cursor: pointer;
+  }
   
   .menu a {
     text-decoration: none;
