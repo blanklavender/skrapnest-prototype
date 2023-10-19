@@ -61,8 +61,8 @@ function App() {
       <Navbar/>
         <Routes>
           <Route path="/" element={<Home/>}/>
-          <Route path="/signup" element={<Signup/>}/>
-          <Route path="/login" element={<Login/>}/>
+          <Route path="/signup" element={<Signup title='Signup'/>}/>
+          <Route path="/login" element={<Signup title='Login'/>}/>
           <Route path="/pickups" element={<Pickups data={data}/>}/>
           <Route path="/howitworks" element={<Howitworks/>}/>
           <Route path="/aboutus" element={<Aboutus/>}/>

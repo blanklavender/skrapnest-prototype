@@ -1,75 +1,123 @@
 import { CgSpinner } from "react-icons/cg";
-
 import React, { useState, useRef } from 'react';
 import OtpInput from 'react-otp-input';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import './Signup.css';
-import { auth } from '../../config/firebase';
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "firebase/auth";
+import { auth, db } from '../../config/firebase';
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
+import { useAuth } from "../../hooks/useAuth";
 import { toast, Toaster } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
-const Signup = () => {
+const Signup = ({ title }) => {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState('');
-  const [user, setUser] = useState(null);
+  const [name, setName] = useState('');
+  const user = useAuth();
   const [loading, setLoading] = useState(false);
   const [showOTP, setShowOTP] = useState(false);
+  const [resendDisabled, setResendDisabled] = useState(false);
+  const [countdown, setCountdown] = useState(0); // Countdown in seconds
+  const navigate = useNavigate();
 
-  function onCaptchVerify(){
-    if(!window.recaptchaVerifier){
+  const startCountdown = () => {
+    setResendDisabled(true);
+    setCountdown(10); // 10 seconds (adjust as needed)
 
+    const timer = setInterval(() => {
+      setCountdown((prevCountdown) => prevCountdown - 1);
+    }, 1000);
+
+    setTimeout(() => {
+      clearInterval(timer);
+      setCountdown(0);
+      setResendDisabled(false);
+    }, 10000); // 10 seconds in milliseconds
+  };
+
+  function onCaptchaVerify() {
+    if (!window.recaptchaVerifier) {
       window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
         'size': 'invisible',
         'callback': (response) => {
-          onSignup();
-        } ,
+          handlePhoneAuth();
+        },
         'expired-callback': () => {},
       },
-      auth );
+      auth);
     }
   }
 
-  function onSignup(){
-    setLoading(true)
-    onCaptchVerify()
+  const handlePhoneAuth = async () => {
+    setLoading(true);
+    setCountdown(0);
 
-    const appVerifier = window.recaptchaVerifier
+    onCaptchaVerify();
 
-    const formatPhone = '+'+phone
+    const formatPhone = '+' + phone;
 
-    signInWithPhoneNumber(auth, formatPhone, appVerifier)
-    .then((confirmationResult) => {
+    try {
+      const confirmationResult = await signInWithPhoneNumber(auth, formatPhone, window.recaptchaVerifier);
       window.confirmationResult = confirmationResult;
       setLoading(false);
       setShowOTP(true);
-      toast.success("OTP sended successfully!")
-    })
-    .catch((error) => {
-      console.log(error);
+      startCountdown();
+      toast.success("OTP sent successfully!");
+    } catch (error) {
+      console.error(error);
       setLoading(false);
-    });
-  }
+    }
+  };
 
-  function onOTPVerify() {
+  const handleVerifyOTP = async () => {
     setLoading(true);
-    window.confirmationResult
-      .confirm(otp)
-      .then(async (res) => {
-        console.log(res);
-        setUser(res.user);
-        setLoading(false);
+
+    try {
+      await window.confirmationResult.confirm(otp);
+
+      // User is signed in at this point
+      const user = auth.currentUser;
+
+      // Register user's information in the database (You can uncomment and adjust this as needed)
+      const userData = {
+        uid: user.uid,
+        phoneNumber: user.phoneNumber,
+        name: name, // Add the user's name here
+      };
+      
+      console.log(userData);
+      
+      await db.collection("users").doc(user.uid).set(userData);
+
+      setLoading(false);
+      navigate("/scrap");
+    } catch (error) {
+      console.error(error);
+      setLoading(false);
+    }
+  };
+
+  const handleResendOTP = () => {
+    if (!resendDisabled) {
+      handlePhoneAuth();
+    }
+  };
+
+  const handleLogout = () => {
+    signOut(auth)
+      .then(() => {
+        navigate("/login");
       })
-      .catch((err) => {
-        console.log(err);
-        setLoading(false);
+      .catch((error) => {
+        console.error("Logout error:", error);
       });
-  } 
+  };
 
   return (
     <div>
       <div className="page-container">
-        <Toaster toastOptions = {{ duration: 4000}}/>
+        <Toaster toastOptions={{ duration: 4000 }} />
         <div className="left-partition">
           <img src="./garbage.png" alt="garbage" className="left-image" />
           <div className="title">
@@ -79,81 +127,101 @@ const Signup = () => {
         </div>
         <div className="signin-right-partition">
           <div id="recaptcha-container"></div>
-          { user ? 
-          (
-            <h1>Login Success</h1>
-          ) : 
-          (
-          <>
-            <h2>Sign Up</h2>
-            <div className="fentity">
-                <label htmlFor="name" className="form-label">Your Name</label>
-                <input type="text" 
-                id="name"
-                name="name"
-                placeholder="Enter your name"
-                className="signin-name"
-                />
-            </div>
+          {auth.currentUser ? (
+            <>
+              <h1>Login Success</h1>
+              <button onClick={handleLogout}>Logout</button>
+            </>
+          ) : (
+            <>
+              {title === 'Signup' ? (
+                <>
+                  <h2>Sign Up</h2>
+                  <div className="fentity">
+                    <label htmlFor="name" className="form-label">Your Name</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={name}
+                      onChange={(e)=> setName(e.target.value)}
+                      placeholder="Enter your name"
+                      className="signin-name"
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2>Log In</h2>
+                </>
+              )}
 
-            <div className="fentity">
-                <label htmlFor="name" className="form-label">Phone Number</label>
+              <div className="fentity">
+                <label htmlFor="phoneNumber" className="form-label">Phone Number</label>
                 <PhoneInput
-                country='in'
-                onlyCountries={['in']}
-                value={phone}
-                placeholder='Enter 10 digit number'
-                disableDropdown='true'
-                countryCodeEditable={false}
-                onChange={setPhone}
-                searchClass="phone-input"
+                  country="in"
+                  onlyCountries={["in"]}
+                  value={phone}
+                  placeholder="Enter 10 digit number"
+                  disableDropdown="true"
+                  countryCodeEditable={false}
+                  onChange={setPhone}
+                  searchClass="phone-input"
                 />
-            </div>
+              </div>
 
-            <button
-            onClick={onSignup}
-            className='send-otp-button'
-            >
-            {loading && (
-              <CgSpinner size={20} className="mt-1 animate-spin" />
-            )}
-            Send OTP via SMS
-            </button>
-
-            { showOTP ? 
-            (
-              <>
-                <div className="fentity">
-                  <label htmlFor="name" className="form-label">Enter OTP</label>
-                  <OtpInput
-                  value={otp}
-                  onChange={setOtp}
-                  numInputs={6} 
-                  inputType='tel' 
-                  shouldAutoFocus={true} 
-                  containerStyle="otp-container" 
-                  inputStyle="otp-input" 
-                  inputContainerStyle="otp-input-container"
-                  renderInput={(props) => <input {...props} />}
-                  />
-                </div>
-
-                <div className="signup-button">
-                  <button className='button-next' id='sign-up-button' onClick={onOTPVerify}>Sign Up</button>
-                </div>
-              </>
-            ) : 
-            ( 
-              <>
-                
-              </>
-            )}
-
-            <div className="login-diverter">
-              <p>Not a new user? <a href="/login" className="sign-link">Login</a> Now</p>
-            </div>
-          </>
-          )}        
+              <button
+                onClick={handlePhoneAuth}
+                className="send-otp-button"
+                disabled={resendDisabled}
+              >
+                {loading && (
+                  <CgSpinner size={20} className="mt-1 animate-spin" />
+                )}
+                Send OTP via SMS
+                {resendDisabled && (
+                  <span className="timer">({countdown} s)</span>
+                )}
+              </button>
+              {showOTP ? (
+                <>
+                  <div className="fentity">
+                    <label htmlFor="name" className="form-label">Enter OTP</label>
+                    <OtpInput
+                      value={otp}
+                      onChange={setOtp}
+                      numInputs={6}
+                      inputType="tel"
+                      shouldAutoFocus={true}
+                      containerStyle="otp-container"
+                      inputStyle="otp-input"
+                      inputContainerStyle="otp-input-container"
+                      renderInput={(props) => <input {...props} />}
+                    />
+                  </div>
+                  <button
+                    onClick={handleResendOTP}
+                    className="resend-otp-button"
+                    disabled={resendDisabled}
+                  >
+                    Resend OTP
+                  </button>
+                  <div className="signup-button">
+                    <button
+                      className="button-next"
+                      id="sign-up-button"
+                      onClick={handleVerifyOTP}
+                    >
+                      Sign Up
+                    </button>
+                  </div>
+                </>
+              ) : null}
+              <div className="login-diverter">
+                <p>Not a new user? <a href="/login" className="sign-link">Login</a> Now</p>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

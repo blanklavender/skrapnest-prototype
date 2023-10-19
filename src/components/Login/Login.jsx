@@ -39,7 +39,7 @@ const Login = () => {
               <OtpInput
               value={otp}
               onChange={setOtp}
-              numInputs={4} 
+              numInputs={6} 
               inputType='tel' 
               shouldAutoFocus={true} 
               containerStyle="otp-container" 
