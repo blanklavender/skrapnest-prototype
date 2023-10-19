@@ -74,7 +74,6 @@ function Summary() {
                 <div className="fvendor">
                     <label className="form-label">Selected Vendor:</label>
                     <h2 className="fvendor-name">{formData.vendor}</h2>
-                    <h2 className="fvendor-name">{customDocId}</h2>
                 </div>
                 <div className="fentity">
                     <label htmlFor="email" className="form-label">Your Email-ID:</label>

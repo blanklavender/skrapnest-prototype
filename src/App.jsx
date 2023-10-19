@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Navbar from "./components/Header/Navbar";
 import Home from "./components/Body/Body"; 
@@ -14,7 +14,8 @@ import Signup from "./components/Signup/Signup";
 import Login from "./components/Login/Login";
 import OrderDetails from "./components/Pickups/OrderDetails";
 import { Provider } from "react-redux";
-import store from './redux/store';
+import { PersistGate } from 'redux-persist/integration/react';
+import { store, persistor } from './redux/store';
 
 function App() {
   
@@ -55,6 +56,7 @@ function App() {
   return (
     <>
     <Provider store={store}>
+    <PersistGate loading={null} persistor={persistor}>
       <Router>
       <Navbar/>
         <Routes>
@@ -72,6 +74,7 @@ function App() {
           <Route path="/order-details/:orderId" element={<OrderDetails/>}/>
         </Routes>
       </Router>
+    </PersistGate>
     </Provider>
     </>
   );
