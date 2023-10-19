@@ -5,27 +5,26 @@ import OtpInput from 'react-otp-input';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import './Signup.css';
-import { auth, db } from '../../config/firebase';
-import { serverTimestamp } from "firebase/firestore";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
-import { useAuth } from "../../hooks/useAuth";
 import { toast, Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { auth, db } from '../../config/firebase';
+import { RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
 
 const Signup = ({ title }) => {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState('');
   const [name, setName] = useState('');
-  const user = useAuth();
   const [loading, setLoading] = useState(false);
   const [showOTP, setShowOTP] = useState(false);
   const [resendDisabled, setResendDisabled] = useState(false);
   const [countdown, setCountdown] = useState(0); // Countdown in seconds
   const navigate = useNavigate();
+  //const { FieldValue } = require("firebase-admin/firestore");
 
   const startCountdown = () => {
     setResendDisabled(true);
-    setCountdown(10); // 10 seconds (adjust as needed)
+    setCountdown(10); 
 
     const timer = setInterval(() => {
       setCountdown((prevCountdown) => prevCountdown - 1);
@@ -35,7 +34,7 @@ const Signup = ({ title }) => {
       clearInterval(timer);
       setCountdown(0);
       setResendDisabled(false);
-    }, 10000); // 10 seconds in milliseconds
+    }, 10000); 
   };
 
   const onCaptchaVerify = () => {
@@ -62,8 +61,7 @@ const Signup = ({ title }) => {
 
   const handlePhoneAuth = async () => {
     setLoading(true);
-    setCountdown(0);
-
+    setCountdown(10);
     onCaptchaVerify();
 
     const formatPhone = '+' + phone;
@@ -94,22 +92,24 @@ const Signup = ({ title }) => {
 
       // User is signed in at this point
       const user = auth.currentUser;
-      const timestamp =  serverTimestamp();
+      const dbRef = collection(db, "users");
 
       if (title === 'Signup') {
         // Register user's information in the database
         const userData = {
-          joinedOn: FieldValue.serverTimestamp(),
-          phoneNumber: user.phoneNumber,
+          joinedOn: serverTimestamp(),
+          phoneNo: user.phoneNumber,
           name: name, 
           userId: user.uid,
         };
-  
-        // Log the user data for debugging
-        console.log(userData);
-  
-        // Save user data to the database
-        await db.collection("users").doc(user.uid).set(userData);
+
+        addDoc(dbRef, userData)
+        .then(dbRef => {
+          console.log(userData);
+        })
+        .catch(error => {
+            console.log(error);
+        })
       }
 
       setLoading(false);
