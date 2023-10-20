@@ -1,15 +1,16 @@
 import { FaSpinner } from "react-icons/fa";
 import './loading.css';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import OtpInput from 'react-otp-input';
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import './Signup.css';
 import { toast, Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { setDoc, serverTimestamp, doc } from "firebase/firestore";
 import { auth, db } from '../../config/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
+import { v4 as uuidv4 } from 'uuid';
 
 const Signup = ({ title }) => {
   const [phone, setPhone] = useState("");
@@ -18,13 +19,12 @@ const Signup = ({ title }) => {
   const [loading, setLoading] = useState(false);
   const [showOTP, setShowOTP] = useState(false);
   const [resendDisabled, setResendDisabled] = useState(false);
-  const [countdown, setCountdown] = useState(0); // Countdown in seconds
+  const [countdown, setCountdown] = useState(0); 
+  const [reCaptchaInstance, setReCaptchaInstance] = useState(null);
   const navigate = useNavigate();
-  //const { FieldValue } = require("firebase-admin/firestore");
 
   const startCountdown = () => {
     setResendDisabled(true);
-    setCountdown(10); 
 
     const timer = setInterval(() => {
       setCountdown((prevCountdown) => prevCountdown - 1);
@@ -37,51 +37,70 @@ const Signup = ({ title }) => {
     }, 10000); 
   };
 
-  const onCaptchaVerify = () => {
-    if (!window.recaptchaVerifier) {
-      window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
+  // function onCaptchVerify(){
+  //   if(!window.recaptchaVerifier){
+
+  //     window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
+  //       'size': 'invisible',
+  //       'callback': (response) => {
+  //       } ,
+  //       'expired-callback': () => {},
+  //     },
+  //     auth );
+  //   }
+  // }
+
+  useEffect(() => {
+    // Create the reCAPTCHA verifier when the component mounts
+    if (!reCaptchaInstance) {
+      const newReCaptchaInstance  = new RecaptchaVerifier('recaptcha-container', {
         'size': 'invisible',
         'callback': (response) => {
-          handlePhoneAuth();
+          // Handle reCAPTCHA verification success
         },
-        'expired-callback': () => {},
+        'expired-callback': () => {
+          // Handle reCAPTCHA verification expiration
+        },
       }, auth);
-      
-      // Verify the reCAPTCHA
-      window.recaptchaVerifier.verify()
-        .then((widgetId) => {
-          // Successfully verified
-        })
-        .catch((error) => {
-          // Handle error
-          console.error("reCAPTCHA verification error:", error);
-        });
+      setReCaptchaInstance(newReCaptchaInstance);
     }
-  };
+  }, []);
+
 
   const handlePhoneAuth = async () => {
     setLoading(true);
     setCountdown(10);
-    onCaptchaVerify();
 
     const formatPhone = '+' + phone;
 
-    try {
-      const confirmationResult = await signInWithPhoneNumber(auth, formatPhone, window.recaptchaVerifier);
+    signInWithPhoneNumber(auth, formatPhone, reCaptchaInstance)
+    .then((confirmationResult) => {
       window.confirmationResult = confirmationResult;
       setLoading(false);
       setShowOTP(true);
       startCountdown();
-      toast.success("OTP sent successfully!");
-    } catch (error) {
-      if (error.code === "auth/too-many-requests") {
-        toast.error("Too many sign-up events. Please try again later.");
-      } else {
-        console.error(error);
-      }
+      toast.success("OTP sended successfully!")
+    })
+    .catch((error) => {
+      console.log(error);
       setLoading(false);
-    }
+    });
   };
+
+  function generateCustomDocId() {
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const idLength = 20; // You can adjust the length as needed
+    let customDocumentId = '';
+
+    for (let i = 0; i < idLength; i++) {
+      const randomIndex = Math.floor(Math.random() * characters.length);
+      customDocumentId += characters.charAt(randomIndex);
+    }
+
+    return customDocumentId;
+  }
+
+  var customDocId = generateCustomDocId();
 
   const handleVerifyOTP = async () => {
     setLoading(true);
@@ -90,9 +109,9 @@ const Signup = ({ title }) => {
     try {
       await window.confirmationResult.confirm(otp);
 
-      // User is signed in at this point
+      // User is signed in here
       const user = auth.currentUser;
-      const dbRef = collection(db, "users");
+      const docRef = doc(db, "users2", customDocId);
 
       if (title === 'Signup') {
         // Register user's information in the database
@@ -100,11 +119,13 @@ const Signup = ({ title }) => {
           joinedOn: serverTimestamp(),
           phoneNo: user.phoneNumber,
           name: name, 
-          userId: user.uid,
+          userId: customDocId,
         };
 
-        addDoc(dbRef, userData)
-        .then(dbRef => {
+        // const userDoc = doc(dbRef, user.uid);
+
+        setDoc(docRef, userData)
+        .then(() => {
           console.log(userData);
         })
         .catch(error => {
@@ -114,10 +135,13 @@ const Signup = ({ title }) => {
 
       setLoading(false);
       navigate("/scrap");
+
     } catch (error) {
+
       console.log(error);
       setLoading(false);
       setResendDisabled(false); 
+
     }
   };
 
@@ -130,6 +154,7 @@ const Signup = ({ title }) => {
   const handleLogout = () => {
     signOut(auth)
       .then(() => {
+        auth.currentUser = null;
         navigate("/login");
         setShowOTP(false);
       })
@@ -150,8 +175,8 @@ const Signup = ({ title }) => {
           </div>
         </div>
         <div className="signin-right-partition">
+        <div id="recaptcha-container"></div>
           <div className="right-box">
-          <div id="recaptcha-container"></div>
           {auth.currentUser ? (
             <>
               <h1>Login Success</h1>
@@ -245,9 +270,15 @@ const Signup = ({ title }) => {
                   </div>
                 </>
               ) : null}
+              {title === 'Signup' ? (
               <div className="login-diverter">
                 <p>Not a new user? <a href="/login" className="sign-link">Login</a> Now</p>
               </div>
+              ):(
+                <div className="login-diverter">
+                <p>Are you new here? <a href="/signup" className="sign-link">Sign Up</a> Now</p>
+              </div>
+              )}
             </>
           )}
         </div>

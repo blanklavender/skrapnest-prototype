@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import './Pickups.css';
 import { useNavigate } from 'react-router-dom';
 import OrderDetails from './OrderDetails';
+import { db } from "../../config/firebase";
+import { getDocs, collection, query, where, getFirestore } from 'firebase/firestore';
 
 function Pickups({data}) {
 
@@ -41,6 +43,7 @@ function Pickups({data}) {
       ) {
         setSelectedRow(null);
       }
+
     };
 
     document.addEventListener('click', handleOutsideClick);
@@ -49,6 +52,29 @@ function Pickups({data}) {
       document.removeEventListener('click', handleOutsideClick);
     };
   }, [selectedRow]);
+
+  useEffect(() => {
+
+    const fetchOrders = async () => {
+      try {
+        const ordersRef = collection(db,'users2',docid, );
+        const snapshot = await getDocs(vendorsRef);
+        const vendorData = [];
+
+        snapshot.forEach((doc) => {
+          const vendor = doc.data();
+          vendorData.push(vendor); 
+        });
+
+        setVendors(vendorData);
+      } catch (error) {
+        console.error('Error fetching vendors:', error);
+      }
+    };
+
+    fetchVendors();
+
+  }, []);
   
   
   return (
