@@ -7,7 +7,7 @@ import 'react-phone-input-2/lib/style.css';
 import './Signup.css';
 import { toast, Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import { setDoc, serverTimestamp, doc } from "firebase/firestore";
+import { setDoc, serverTimestamp, doc, query, collection, where, getDocs } from "firebase/firestore";
 import { auth, db } from '../../config/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
 import { v4 as uuidv4 } from 'uuid';
@@ -21,6 +21,8 @@ const Signup = ({ title }) => {
   const [resendDisabled, setResendDisabled] = useState(false);
   const [countdown, setCountdown] = useState(0); 
   const [reCaptchaInstance, setReCaptchaInstance] = useState(null);
+  const [sendOtp, setSendOtp] = useState(true);
+  const [signload, setSignload] = useState(false);
   const navigate = useNavigate();
 
   const startCountdown = () => {
@@ -37,35 +39,19 @@ const Signup = ({ title }) => {
     }, 10000); 
   };
 
-  // function onCaptchVerify(){
-  //   if(!window.recaptchaVerifier){
-
-  //     window.recaptchaVerifier = new RecaptchaVerifier('recaptcha-container', {
-  //       'size': 'invisible',
-  //       'callback': (response) => {
-  //       } ,
-  //       'expired-callback': () => {},
-  //     },
-  //     auth );
-  //   }
-  // }
 
   useEffect(() => {
-    // Create the reCAPTCHA verifier when the component mounts
     if (!reCaptchaInstance) {
       const newReCaptchaInstance  = new RecaptchaVerifier('recaptcha-container', {
         'size': 'invisible',
         'callback': (response) => {
-          // Handle reCAPTCHA verification success
         },
         'expired-callback': () => {
-          // Handle reCAPTCHA verification expiration
         },
       }, auth);
       setReCaptchaInstance(newReCaptchaInstance);
     }
   }, []);
-
 
   const handlePhoneAuth = async () => {
     setLoading(true);
@@ -80,16 +66,22 @@ const Signup = ({ title }) => {
       setShowOTP(true);
       startCountdown();
       toast.success("OTP sended successfully!")
+      setSendOtp(false);
     })
     .catch((error) => {
       console.log(error);
+      if (error.code === "auth/invalid-phone-number") {
+        toast.error("Invalid phone number. Please enter a valid phone number.");
+      } else {
+        toast.error("An error occurred while sending the OTP.");
+      }
       setLoading(false);
     });
   };
 
   function generateCustomDocId() {
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    const idLength = 20; // You can adjust the length as needed
+    const idLength = 20; 
     let customDocumentId = '';
 
     for (let i = 0; i < idLength; i++) {
@@ -103,46 +95,93 @@ const Signup = ({ title }) => {
   var customDocId = generateCustomDocId();
 
   const handleVerifyOTP = async () => {
-    setLoading(true);
     setResendDisabled(true);
+    setSignload(true);
 
     try {
       await window.confirmationResult.confirm(otp);
 
-      // User is signed in here
       const user = auth.currentUser;
-      const docRef = doc(db, "users2", customDocId);
-
+      
       if (title === 'Signup') {
-        // Register user's information in the database
-        const userData = {
-          joinedOn: serverTimestamp(),
-          phoneNo: user.phoneNumber,
-          name: name, 
-          userId: customDocId,
-        };
 
-        // const userDoc = doc(dbRef, user.uid);
+        const docRef = doc(db, "users2", customDocId);
 
-        setDoc(docRef, userData)
-        .then(() => {
-          console.log(userData);
-        })
-        .catch(error => {
-            console.log(error);
-        })
+        const userQuery = query(collection(db, "users2"), where("phoneNo", "==", user.phoneNumber));
+        const userQuerySnapshot = await getDocs(userQuery);
+
+        if (userQuerySnapshot.size === 0) {
+          // The user does not exist
+          const userData = {
+            joinedOn: serverTimestamp(),
+            phoneNo: user.phoneNumber,
+            name: name, 
+            userId: user.uid,
+            docId: customDocId,
+          };
+  
+          setDoc(docRef, userData)
+          .then(() => {
+            console.log(userData);
+          })
+          .catch(error => {
+              console.log(error);
+          })
+        }
+        else {
+          toast.error("User already exists. Please login.");
+          setLoading(false);
+          signOut(auth)
+            .then(() => {
+              auth.currentUser = null;
+              navigate("/login");
+              setShowOTP(false);
+              setResendDisabled(false); 
+              setOtp('');
+              setPhone('+91');
+              setSendOtp(true);
+            })
+            .catch((error) => {
+              console.error("Logout error:", error);
+          }); 
+        }
       }
 
-      setLoading(false);
-      navigate("/scrap");
+      else {
+      // check if the user exists
+      const userQuery = query(collection(db, "users2"), where("phoneNo", "==", user.phoneNumber));
+      const userQuerySnapshot = await getDocs(userQuery);
 
-    } catch (error) {
+      if (userQuerySnapshot.size === 0) {
+        // does not exist
+        toast.error("User does not exist. Please sign up.");
+        setLoading(false);
+        signOut(auth)
+          .then(() => {
+            auth.currentUser = null;
+            navigate("/signup");
+            setShowOTP(false);
+            setResendDisabled(false); 
+            setOtp('');
+          })
+          .catch((error) => {
+            console.error("Logout error:", error);
+        });
+      } else {
+        // The user exists
+        navigate("/select");
+        setLoading(false);
+      }
+      
+    }}
+    catch (error) {
 
       console.log(error);
       setLoading(false);
       setResendDisabled(false); 
 
     }
+    setSignload(false);
   };
 
   const handleResendOTP = () => {
@@ -220,22 +259,25 @@ const Signup = ({ title }) => {
                 />
               </div>
 
-              <button
+              {sendOtp ? 
+              (
+                <button
                 onClick={handlePhoneAuth}
                 className="send-otp"
-                disabled={resendDisabled}
-              >
-                {loading && (
-                  <div className="spinner-container">
-                    <div className="loading-spinner">
-                    </div>
-                  </div>  
-                )}
-                Send OTP via SMS
-                {resendDisabled && (
-                  <span className="timer">({countdown} s)</span>
-                )}
-              </button>
+                >
+                  {loading && (
+                    <div className="spinner-container">
+                      <div className="loading-spinner">
+                      </div>
+                    </div>  
+                  )}
+                  Send OTP via SMS
+                </button>
+              )
+              : (
+                null
+              )}
+              
               {showOTP ? (
                 <>
                   <div className="fentity">
@@ -257,7 +299,16 @@ const Signup = ({ title }) => {
                     className="resend-otp-button"
                     disabled={resendDisabled}
                   >
+                    {loading && (
+                    <div className="spinner-container">
+                      <div className="loading-spinner">
+                      </div>
+                    </div>  
+                  )}
                     Resend OTP
+                    {resendDisabled && (
+                    <span className="timer">({countdown} s)</span>
+                    )}
                   </button>
                   <div className="signup-button">
                     <button
@@ -265,6 +316,12 @@ const Signup = ({ title }) => {
                       id="sign-up-button"
                       onClick={handleVerifyOTP}
                     >
+                      {signload && (
+                        <div className="spinner-container">
+                          <div className="loading-spinner">
+                          </div>
+                        </div>  
+                      )}
                       Sign Up
                     </button>
                   </div>
