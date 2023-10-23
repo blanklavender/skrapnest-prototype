@@ -17,23 +17,24 @@ function Navbar() {
     setIsMobileMenuOpen(false);
   };
 
-  // Use useEffect to listen for changes in auth.currentUser
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((authUser) => {
       if (authUser) {
-        // User is signed in.
         setUser(authUser);
       } else {
-        // User is signed out.
         setUser(null);
       }
     });
-
     // Cleanup the listener when the component unmounts
     return () => {
       unsubscribe();
     };
   }, []);
+
+  const handleLogout = () => {
+    auth.signOut();
+    navigate('/login');
+  };
 
   return (
     <nav className="navbar">
@@ -47,7 +48,7 @@ function Navbar() {
         <li><Link to="/aboutus" onClick={closeMobileMenu}>ABOUT US</Link></li>
         {user ? (
           <>
-          <li onClick={() => auth.signOut()}>LOG OUT</li>
+          <li onClick={handleLogout}>LOG OUT</li>
           </>
         ) : (
           <li onClick={() => navigate('/signup')}>SIGN UP</li>

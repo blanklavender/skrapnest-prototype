@@ -15,6 +15,7 @@ import OrderDetails from "./components/Pickups/OrderDetails";
 import { Provider } from "react-redux";
 import { PersistGate } from 'redux-persist/integration/react';
 import { store, persistor } from './redux/store';
+import Address from "./components/Address/Address";
 
 function App() {
   
@@ -71,6 +72,7 @@ function App() {
           <Route path="/vendor/:vendorid/place-order" element={<PlaceOrder/>}/>
           <Route path="/vendor/:vendorid/place-order/summary" element={<Summary/>}/>
           <Route path="/order-details/:orderId" element={<OrderDetails/>}/>
+          <Route path="/vendor/:vendorid/place-order/address" element={<Address/>}/>
         </Routes>
       </Router>
     </PersistGate>

@@ -55,6 +55,11 @@ const PlaceOrder = () => {
         navigate(`/vendor/${vendorid}/place-order/summary`, { state: updatedFormData });
     };
 
+    const handleAddress = (e) => {
+        e.preventDefault();
+        navigate(`/vendor/${vendorid}/place-order/address`);
+    }
+
   return (
     <>
     <Breadcrumb/>
@@ -94,7 +99,9 @@ const PlaceOrder = () => {
                     value={formData.address}
                     onChange={handleChange}
                     className="message-input"
-                    required/>                        
+                    disabled={true}
+                    required/>  
+                    <button onClick={handleAddress}>Edit Address</button>                      
                     </div>
                 </div>
             </div>
