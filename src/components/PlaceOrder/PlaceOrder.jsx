@@ -1,8 +1,9 @@
 import React, {useState, useEffect} from 'react';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import './PlaceOrder.css';
+import { db, auth } from '../../config/firebase';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getDoc, doc, getFirestore } from 'firebase/firestore';
+import { doc, collection, query, where, getDocs, getDoc, getFirestore } from 'firebase/firestore';
 
 const PlaceOrder = () => {
     const navigate = useNavigate();
@@ -16,6 +17,57 @@ const PlaceOrder = () => {
         message: "",
         sellTime: "",
     });
+
+    const [inputs, setInputs] = useState({
+        buildName: '',
+        city: '',
+        flatNo: '',
+        sector: '',
+        state: '',
+        street: '',
+        zipcode: '',
+    });
+
+    const [customDocId, setCustomDocId] = useState();
+    const [loading, setLoading] = useState(true);
+    
+    useEffect(() => {
+        const user = auth.currentUser;
+    
+        if (user) {
+            const fetchUserData = async () => {
+            const users2Collection = collection(db, 'users2');
+            const userQuery = query(users2Collection, where('userId', '==', user.uid));
+            const userQuerySnapshot = await getDocs(userQuery);
+    
+            if (!userQuerySnapshot.empty) {
+            const userData = userQuerySnapshot.docs[0].data();
+            const docId = userData.docId;
+            setCustomDocId(docId);
+            }
+        };
+        fetchUserData();
+        }
+      }, [customDocId]);
+    
+    useEffect(() => {
+        const fetchData = async () => {
+
+        if(customDocId){
+          const addressRef = doc(db, 'users2', customDocId);
+          const thatcoll = collection(addressRef, 'address');
+          const snap = await getDocs(thatcoll);
+    
+          snap.forEach((doc)=>{
+            const addressData = doc.data();
+            setInputs(addressData);
+          })
+        }
+        };
+      
+        fetchData();
+        setLoading(false);
+      }, [customDocId]);
 
     useEffect(() => {
         const fetchVendor = async () => {
@@ -90,20 +142,34 @@ const PlaceOrder = () => {
                     className='po-input'
                     required/>
                 </div>
-                <div className="fentity">
+                { !loading ?(
+                    <div className="fentity">
                     <label htmlFor="address" className="form-label">Your Address:</label>
                     <div className="smessage-box">
                     <textarea
                     id="address"
                     name="address"
-                    value={formData.address}
-                    onChange={handleChange}
+                    // value={formData.address}
+                    // onChange={handleChange}
                     className="message-input"
                     disabled={true}
                     required/>  
+                    
+                    {inputs.flatNo}, &nbsp;
+                    {inputs.buildName}, &nbsp;
+                    {inputs.sector}, &nbsp;
+                    {inputs.street}, &nbsp;
+                    {inputs.city}, &nbsp;
+                    {inputs.state}, &nbsp;
+                    {inputs.zipcode} &nbsp;
+
                     <button onClick={handleAddress}>Edit Address</button>                      
                     </div>
                 </div>
+                ):(
+                    <>Loading....</>
+                )}
+                
             </div>
 
             <div className="form-right">
