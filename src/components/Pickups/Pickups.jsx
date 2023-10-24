@@ -6,7 +6,7 @@
   import { getDocs, collection } from 'firebase/firestore';
   import { useSelector } from 'react-redux';
 
-  function Pickups({data}) {
+  function Pickups() {
 
     const navigate = useNavigate();
     const [orders, setOrders] = useState([]);
@@ -21,7 +21,7 @@
         setSelectedRow(orderId);
       } else {
         // Mobile view
-        navigate(`/order-details/${orderId}`);
+        navigate(`/pickups/${orderId}`);
       }
     };
 
@@ -67,7 +67,6 @@
         snap.forEach((doc) => {
           const order = doc.data();
           orderData.push(order); 
-          console.log(order);
         });
         setOrders(orderData);
         setLoading(false);
@@ -118,7 +117,7 @@
                     <td>{item.urgency}</td>
                     <td>
                       <button
-                        onClick={() => handleRowClick(item.orderId)} // Trigger handleRowClick on button click
+                        onClick={() => handleRowClick(item.orderId)}
                         className="know-more-button"
                       >
                         Know More
@@ -137,7 +136,7 @@
           <div className="order-details">
               {selectedRow && windowWidth > 768 && (
               <OrderDetails
-                orderId={data.find((item) => item.orderId === selectedRow).orderId}
+                selectedRow = {selectedRow}
               />
             )}
           </div>

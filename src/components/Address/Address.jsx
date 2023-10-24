@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { db, auth } from '../../config/firebase';
-import { doc, addDoc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
+import { db } from '../../config/firebase';
+import { doc, addDoc, setDoc, collection, getDocs } from 'firebase/firestore';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { useSelector } from 'react-redux';
 
 const Address = () => {
-
 
   const customDocId = useSelector((state) => state.customDocId);
   const [loading, setLoading] = useState(true);
