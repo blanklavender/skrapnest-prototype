@@ -4,33 +4,37 @@ import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import Modal from '../Summary/Modal';
 import './Summary.css';
 import { v4 as uuidv4 } from 'uuid';
-import { getFirestore, collection, setDoc, doc } from "firebase/firestore";
+import { collection, setDoc, doc } from "firebase/firestore";
+import { db } from '../../config/firebase';
+import { useSelector } from 'react-redux';
 
 function Summary() {
   const location = useLocation();
   const formData = location.state;
-  const { vendorid } = useParams;
   const currentDate = new Date().toISOString().split('T')[0];
+  const userDocId = useSelector((state) => state.customDocId);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleConfirmOrder = () => {
-
     const addOrder = async () => {
 
-      const db = getFirestore();
-      const docRef = doc(db, "sk_orders2", customDocId);
+      const adddocRef = doc(db, "users2", userDocId);
+      const addcoll = collection(adddocRef, 'orders');
+      const docRef = doc(addcoll, customDocId);
 
       const data = {
         OrderId: customDocId,
-        address: formData.address,
+        address: concatenatedAddress,
         date: currentDate,
         message: formData.message,
         range: formData.kgRange,
-        sellTime: formData.sellTime,
+        urgency: formData.sellTime,
+        status: 'scheduled',
+        userId: userDocId,
+        vendorName: 'abc',
+        shopName: 'def'
       };
-
-      console.log(data);
 
       setDoc(docRef, data)
         .then(() => {
@@ -59,7 +63,7 @@ function Summary() {
   }
 
   var customDocId = generateCustomDocId();
-
+  const concatenatedAddress = `${formData.addressData.flatNo}, ${formData.addressData.buildName}, ${formData.addressData.sector}, ${formData.addressData.street}, ${formData.addressData.city}, ${formData.addressData.state}, ${formData.addressData.zipcode}`;
 
   return (
     <div>
@@ -81,7 +85,9 @@ function Summary() {
                 </div>
                 <div className="fentity">
                     <label htmlFor="address" className="form-label">Your Address:</label>
-                    <h2 className="fdata saddress">{formData.address}</h2>
+                    <h2 className="fdata saddress">
+                      {concatenatedAddress}
+                      </h2>
                 </div>
             </div>
 

@@ -103,6 +103,7 @@ const PlaceOrder = () => {
         const updatedFormData = {
             ...formData,
             vendor: vendorData ? vendorData.name : '', 
+            addressData: inputs,
           };
         navigate(`/vendor/${vendorid}/place-order/summary`, { state: updatedFormData });
     };
