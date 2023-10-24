@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { db, auth } from '../../config/firebase';
 import { doc, addDoc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
+import { useSelector } from 'react-redux';
 
 const Address = () => {
 
-  const [customDocId, setCustomDocId] = useState('');
+
+  const customDocId = useSelector((state) => state.customDocId);
   const [loading, setLoading] = useState(true);
 
   const [inputs, setInputs] = useState({
@@ -62,28 +64,8 @@ const Address = () => {
   };
 
   useEffect(() => {
-    const user = auth.currentUser;
-
-    if (user) {
-        const fetchUserData = async () => {
-        const users2Collection = collection(db, 'users2');
-        const userQuery = query(users2Collection, where('userId', '==', user.uid));
-        const userQuerySnapshot = await getDocs(userQuery);
-
-        if (!userQuerySnapshot.empty) {
-        const userData = userQuerySnapshot.docs[0].data();
-        const docId = userData.docId;
-        setCustomDocId(docId);
-        }
-    };
-    fetchUserData();
-    }
-  }, [customDocId]);
-
-  useEffect(() => {
-    const user = auth.currentUser;
     const fetchData = async () => {
-    console.log(user.phoneNumber);
+
     if(customDocId){
       const addressRef = doc(db, 'users2', customDocId);
       const thatcoll = collection(addressRef, 'address');

@@ -17,4 +17,9 @@ export const setNaviMumbaiList = (naviMumbaiList) => ({
 export const setVendorID = (vendorid) => ({
     type: 'SET_VID',
     payload: vendorid,
-})
+    });
+
+export const setCustomDocId = (docId) => ({
+    type: 'SET_CUSTOM_DOC_ID',
+    payload: docId,
+    });

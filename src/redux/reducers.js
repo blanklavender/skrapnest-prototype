@@ -3,6 +3,7 @@ const initialState = {
     mumbaiList: [],
     naviMumbaiList: [],
     vendorID: null,
+    customDocId: null,
   };
   
   const rootReducer = (state = initialState, action) => {
@@ -15,6 +16,9 @@ const initialState = {
         return {...state, naviMumbaiList: action.payload};
       case 'SET_VID':
         return {...state, vendorID: action.payload};
+      case 'SET_CUSTOM_DOC_ID':
+        return {
+          ...state, customDocId: action.payload};
       default:
         return state;
     }

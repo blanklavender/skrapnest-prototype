@@ -1,4 +1,3 @@
-import { FaSpinner } from "react-icons/fa";
 import './loading.css';
 import React, { useState, useEffect } from 'react';
 import OtpInput from 'react-otp-input';
@@ -11,6 +10,8 @@ import { setDoc, serverTimestamp, doc, query, collection, where, getDocs } from 
 import { auth, db } from '../../config/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
 import { v4 as uuidv4 } from 'uuid';
+import { useDispatch, useSelector } from "react-redux";
+import { setCustomDocId } from '../../redux/actions';
 
 const Signup = ({ title }) => {
   const [phone, setPhone] = useState("");
@@ -23,7 +24,10 @@ const Signup = ({ title }) => {
   const [reCaptchaInstance, setReCaptchaInstance] = useState(null);
   const [sendOtp, setSendOtp] = useState(true);
   const [signload, setSignload] = useState(false);
+
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
 
   const startCountdown = () => {
     setResendDisabled(true);
@@ -92,8 +96,6 @@ const Signup = ({ title }) => {
     return customDocumentId;
   }
 
-  var customDocId = generateCustomDocId();
-
   const handleVerifyOTP = async () => {
     setResendDisabled(true);
     setSignload(true);
@@ -104,6 +106,9 @@ const Signup = ({ title }) => {
       const user = auth.currentUser;
       
       if (title === 'Signup') {
+
+        const customDocId = generateCustomDocId();
+        dispatch(setCustomDocId(customDocId));
 
         const docRef = doc(db, "users2", customDocId);
 
@@ -169,8 +174,19 @@ const Signup = ({ title }) => {
         });
       } else {
         // The user exists
-        navigate("/select");
-        setLoading(false);
+        
+      const users2Collection = collection(db, 'users2');
+      const userQuery = query(users2Collection, where('userId', '==', user.uid));
+      const userQuerySnapshot = await getDocs(userQuery);
+
+      if (!userQuerySnapshot.empty) {
+      const userData = userQuerySnapshot.docs[0].data();
+      const docId = userData.docId;
+      dispatch(setCustomDocId(docId));
+    }
+
+      navigate("/select");
+      setLoading(false);
       }
       
     }}
