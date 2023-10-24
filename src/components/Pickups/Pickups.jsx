@@ -2,8 +2,8 @@
   import './Pickups.css';
   import { useNavigate } from 'react-router-dom';
   import OrderDetails from './OrderDetails';
-  import { db, auth } from "../../config/firebase";
-  import { getDocs, collection, query, where, doc } from 'firebase/firestore';
+  import { db } from "../../config/firebase";
+  import { getDocs, collection } from 'firebase/firestore';
   import { useSelector } from 'react-redux';
 
   function Pickups({data}) {
