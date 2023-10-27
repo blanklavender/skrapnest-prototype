@@ -9,7 +9,6 @@ import { useNavigate } from "react-router-dom";
 import { setDoc, serverTimestamp, doc, query, collection, where, getDocs } from "firebase/firestore";
 import { auth, db } from '../../config/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
-import { v4 as uuidv4 } from 'uuid';
 import { useDispatch, useSelector } from "react-redux";
 import { setCustomDocId } from '../../redux/actions';
 

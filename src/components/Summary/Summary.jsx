@@ -4,14 +4,13 @@ import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import Modal from '../Summary/Modal';
 import './Summary.css';
 import { v4 as uuidv4 } from 'uuid';
-import { collection, setDoc, doc, getDoc } from "firebase/firestore";
+import { collection, setDoc, doc, getDoc, serverTimestamp } from "firebase/firestore";
 import { db } from '../../config/firebase';
 import { useSelector } from 'react-redux';
 
 function Summary() {
   const location = useLocation();
   const formData = location.state;
-  const currentDate = new Date().toISOString().split('T')[0];
   const userDocId = useSelector((state) => state.customDocId);
   const vendorid = useSelector((state) => state.vendorID);
   const [vendorName, setVendorName] = useState('');
@@ -49,7 +48,7 @@ function Summary() {
       const data = {
         OrderId: customDocId,
         address: concatenatedAddress,
-        date: currentDate,
+        date: serverTimestamp(),
         message: formData.message,
         range: formData.kgRange,
         urgency: formData.sellTime,

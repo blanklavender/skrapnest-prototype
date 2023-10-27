@@ -3,7 +3,7 @@
   import { useNavigate } from 'react-router-dom';
   import OrderDetails from './OrderDetails';
   import { db } from "../../config/firebase";
-  import { getDocs, collection } from 'firebase/firestore';
+  import { getDocs, collection, query, orderBy, limit } from 'firebase/firestore';
   import { useSelector } from 'react-redux';
 
   function Pickups() {
@@ -19,6 +19,7 @@
       if (windowWidth > 768) {
         // Desktop view
         setSelectedRow(orderId);
+        console.log(selectedRow);
       } else {
         // Mobile view
         navigate(`/pickups/${orderId}`);
@@ -62,7 +63,8 @@
         if (customDocId) 
         {
         const addressRef = collection(db, 'users2', customDocId, 'orders')  ;
-        const snap = await getDocs(addressRef);
+        const q = query(addressRef, orderBy('date', 'desc'), limit(10)); 
+        const snap = await getDocs(q);
         const orderData = [];
         snap.forEach((doc) => {
           const order = doc.data();
@@ -107,25 +109,26 @@
                 <p>Loading..</p>
               ):
               (
-                <>{orders.map((item) => (
-                  <tr
-                    key={item.orderId}
-                    className={selectedRow === item.orderId ? 'selected-row' : ''}
-                  >
-                    <td>{item.orderId}</td>
-                    <td className={`status-${item.status}`}>{item.status}</td>
-                    <td>{item.urgency}</td>
-                    <td>
-                      <button
-                        onClick={() => handleRowClick(item.orderId)}
-                        className="know-more-button"
-                      >
-                        Know More
-                      </button> 
+                <>
+                {orders.map((item, index) => (
+                    <tr
+                      key={item.orderId}
+                      className={selectedRow === item.orderId ? 'selected-row' : ''}
+                    >
+                      <td>{index + 1}</td> 
+                      <td className={`status-${item.status}`}>{item.status}</td>
+                      <td>{item.urgency}</td>
+                      <td>
+                        <button
+                          onClick={() => handleRowClick(item.orderId)}
+                          className="know-more-button"
+                        >
+                          Know More
+                        </button>
                     </td>
                   </tr>
-                )
-                )}</>
+                ))}
+                </>
               )
             }
               

@@ -3,7 +3,7 @@ import './OrderDetails.css';
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
-import { doc, collection, getDocs } from 'firebase/firestore';
+import { doc, collection, getDocs, query, where } from 'firebase/firestore';
 import { useSelector } from 'react-redux';
 
 function OrderDetails({selectedRow}) {
@@ -24,17 +24,26 @@ function OrderDetails({selectedRow}) {
 
   useEffect(() => {
     const fetchData = async () => {
-    if(orderId){
-      const addressRef = doc(db, 'users2', docId);
-      const thatcoll = collection(addressRef, 'orders');
-      const snap = await getDocs(thatcoll);
-
-      snap.forEach((doc)=>{
-        const addressData = doc.data();
-        setOrderDetail(addressData);
-        setLoading(false);
-      })
-    }
+      if (orderId) {
+        try {
+          const addressRef = doc(db, 'users2', docId);
+          const ordersCollection = collection(addressRef, 'orders');
+          const querySnapshot = await getDocs(query(ordersCollection, where('orderId', '==', orderId)));
+  
+          if (!querySnapshot.empty) {
+            const doc = querySnapshot.docs[0];
+            const orderData = doc.data();
+            setOrderDetail(orderData);
+            setLoading(false);
+          } else {
+            console.error('Order with orderId not found.');
+            setLoading(false);
+          }
+        } catch (error) {
+          console.error('Error fetching order data:', error);
+          setLoading(false);
+        }
+      }
     };
   
     fetchData();
