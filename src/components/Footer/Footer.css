@@ -1,0 +1,47 @@
+.footer-divider{
+    background-color: #1CBA6D;
+    height: 5px;
+    margin-bottom: 40px;
+}
+
+.footer-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(36,36,36,0.588);
+    padding: 10px;
+    margin-bottom: 40px;
+  }
+  
+  .left {
+    flex: 1;
+    text-align: left;
+    color: #5C83EE;
+    padding-left: 20px;
+  }
+  
+  .center {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .right {
+    flex: 1;
+    text-align: right;
+  }
+  
+  a {
+    font-weight: 550;
+    text-decoration: none;
+  }
+  
+  a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  
+.insta-icon{
+    padding-right: 30px;
+    font-size: 25px;
+}
+  
