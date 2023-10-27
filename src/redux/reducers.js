@@ -19,6 +19,8 @@ const initialState = {
       case 'SET_CUSTOM_DOC_ID':
         return {
           ...state, customDocId: action.payload};
+      case 'CLEAR_VENDOR_ID':
+        return {...state,vendorId: null};
       default:
         return state;
     }

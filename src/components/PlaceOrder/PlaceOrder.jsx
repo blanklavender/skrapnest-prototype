@@ -4,9 +4,12 @@ import './PlaceOrder.css';
 import { db, auth } from '../../config/firebase';
 import { useNavigate, useParams } from 'react-router-dom';
 import { doc, collection, query, where, getDocs, getDoc, getFirestore } from 'firebase/firestore';
+import { setVendorID } from '../../redux/actions';
+import { useDispatch } from 'react-redux';
 
 const PlaceOrder = () => {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const { vendorid } = useParams();
     const [vendorData, setVendorData] = useState();
 
@@ -106,6 +109,9 @@ const PlaceOrder = () => {
             addressData: inputs,
           };
         navigate(`/vendor/${vendorid}/place-order/summary`, { state: updatedFormData });
+
+        dispatch(setVendorID(vendorid));
+
     };
 
     const handleAddress = (e) => {

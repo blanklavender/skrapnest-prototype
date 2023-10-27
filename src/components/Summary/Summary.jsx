@@ -4,7 +4,7 @@ import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import Modal from '../Summary/Modal';
 import './Summary.css';
 import { v4 as uuidv4 } from 'uuid';
-import { collection, setDoc, doc } from "firebase/firestore";
+import { collection, setDoc, doc, getDoc } from "firebase/firestore";
 import { db } from '../../config/firebase';
 import { useSelector } from 'react-redux';
 
@@ -13,10 +13,33 @@ function Summary() {
   const formData = location.state;
   const currentDate = new Date().toISOString().split('T')[0];
   const userDocId = useSelector((state) => state.customDocId);
+  const vendorid = useSelector((state) => state.vendorID);
+  const [vendorName, setVendorName] = useState('');
+  const [vendorShopName, setVendorShopName] = useState('');
 
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const fetchVendorData = async () => {
+    try {
+      console.log('im in');
+      const vendorDocRef = doc(db, 'vendors', vendorid);
+      const docSnapshot = await getDoc(vendorDocRef);
+
+      if (docSnapshot.exists()) {
+        const data = docSnapshot.data();
+        setVendorName(data.name);
+        setVendorShopName(data.shopName);
+      } else {
+        console.error('Vendor with vendorId not found.');
+      }
+    } catch (error) {
+      console.error('Error fetching vendor data:', error);
+    }
+  };  
+  fetchVendorData();
+
   const handleConfirmOrder = () => {
+    
     const addOrder = async () => {
 
       const adddocRef = doc(db, "users2", userDocId);
@@ -32,8 +55,8 @@ function Summary() {
         urgency: formData.sellTime,
         status: 'scheduled',
         userId: userDocId,
-        vendorName: 'abc',
-        shopName: 'def'
+        vendorName: vendorName,
+        shopName: vendorShopName
       };
 
       setDoc(docRef, data)
@@ -58,8 +81,16 @@ function Summary() {
   }
 
   function generateCustomDocId() {
-    const uuid = uuidv4();
-    return `${currentDate}.${uuid}`;
+    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const idLength = 20; 
+    let customDocumentId = '';
+
+    for (let i = 0; i < idLength; i++) {
+      const randomIndex = Math.floor(Math.random() * characters.length);
+      customDocumentId += characters.charAt(randomIndex);
+    }
+
+    return customDocumentId;
   }
 
   var customDocId = generateCustomDocId();

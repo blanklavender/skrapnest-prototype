@@ -4,13 +4,19 @@ import './VendorList.css';
 import { db } from "../../config/firebase";
 import { getDocs, collection, query, where, getFirestore } from 'firebase/firestore';
 import { useDispatch } from 'react-redux';
-import { setVendorID } from '../../redux/actions';
+import { setVendorID, clearVendorId } from '../../redux/actions';
 
 function VendorList() {
 
   const [vendors, setVendors] = useState([]);
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  const handleClearState = () => {
+    dispatch(clearVendorId());
+  };
+
+  handleClearState();
 
   useEffect(() => {
 

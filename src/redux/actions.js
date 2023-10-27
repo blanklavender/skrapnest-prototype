@@ -23,3 +23,8 @@ export const setCustomDocId = (docId) => ({
     type: 'SET_CUSTOM_DOC_ID',
     payload: docId,
     });
+
+export const clearVendorId = () => {
+    return {
+        type: 'CLEAR_VENDOR_ID',
+    };};
