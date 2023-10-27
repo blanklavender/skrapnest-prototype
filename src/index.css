@@ -14,8 +14,9 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+  font-family: "League Spartan", "Poppins", sans-serif;
   scroll-behavior: smooth;
+  
 }
 a {
   color: inherit;
@@ -76,22 +77,6 @@ a {
   flex-direction: column;
   justify-content: center;
   align-items: flex-end;
-}
-
-.primaryText {
-  color: #1f3e72;
-  font-weight: bold;
-  font-size: 2rem;
-}
-
-.secondaryText {
-  color: rgb(140 139 139);
-  font-size: 0.9rem;
-}
-.orangeText {
-  color: orange;
-  font-size: 1.5rem;
-  font-weight: 600;
 }
 
 .button-next{

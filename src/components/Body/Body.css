@@ -31,16 +31,16 @@
     text-align: center;
     justify-content: center;
     align-items: center;
-    line-height: 40px;
+    line-height: 50px;
   }
 
   .left-partition>.title>h1{
     width: 100%;
-    font-size: 40px;
+    font-size: 45px;
   }
 
   h2 {
-    font-size: 24px;
+    font-size: 26px;
     margin-bottom: 10px;
   }
   
@@ -55,12 +55,12 @@
     padding: 10px;
     margin-bottom: 10px;
     max-width: 85%;
-    padding: 10px; 
-    font-size: 16px; 
+    font-size: 18px; 
     border: 1px solid #ccc; 
     border-radius: 4px; 
     box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
     margin-bottom: 10px;
+    
   }
   
   button:hover {
@@ -69,14 +69,21 @@
   
   /* Media query for smaller screens */
   @media (max-width: 768px) {
+    h2 {
+      font-size: 26px;
+      margin-bottom: 50px;
+    }
+
     .page-container {
       flex-direction: column; /* Stack partitions vertically on small screens */
       text-align: center;
+      margin-bottom: 50px;
     }
   
     .right-partition {
       margin-left: 0; /* Remove left margin on small screens */
       margin-top: 20px; /* Add top margin for spacing on small screens */
+      
     }
   }
   

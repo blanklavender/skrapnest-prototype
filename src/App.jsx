@@ -1,4 +1,5 @@
 import React from "react";
+import "@fontsource/league-spartan/500.css"; 
 import { BrowserRouter as Router, Routes, Route, Outlet} from 'react-router-dom';
 import Navbar from "./components/Header/Navbar";
 import Home from "./components/Body/Body"; 

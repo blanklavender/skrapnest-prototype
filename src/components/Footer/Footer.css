@@ -11,6 +11,7 @@
     color: rgba(36,36,36,0.588);
     padding: 10px;
     margin-bottom: 40px;
+    font-size: 17px;
   }
   
   .left {
@@ -43,5 +44,13 @@
 .insta-icon{
     padding-right: 30px;
     font-size: 25px;
+}
+
+@media (max-width: 768px) {
+  .footer-box{
+    flex-direction: column;
+    gap: 15px;
+    padding: 5px;
+  }
 }
   
