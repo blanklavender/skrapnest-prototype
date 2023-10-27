@@ -102,7 +102,7 @@ function MobileOrderDetails() {
         )}
         
       </div>
-      {orderDetail.status === 'SCHEDULED' && (
+      {orderDetail.status === 'scheduled' && (
           <button className='button-next cancel-button'>Cancel Pickup Request</button>
       )}
       </>

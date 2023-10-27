@@ -18,8 +18,9 @@
     const handleRowClick = (orderId) => {
       if (windowWidth > 768) {
         // Desktop view
+        console.log(orderId);
         setSelectedRow(orderId);
-        console.log(selectedRow);
+        
       } else {
         // Mobile view
         navigate(`/pickups/${orderId}`);
@@ -44,15 +45,14 @@
         if (
           selectedRow &&
           !e.target.closest('.table-container') &&
-          !e.target.closest('.order-details')
+          !e.target.closest('.order-details') 
         ) {
           setSelectedRow(null);
         }
-
       };
-
+  
       document.addEventListener('click', handleOutsideClick);
-
+  
       return () => {
         document.removeEventListener('click', handleOutsideClick);
       };
