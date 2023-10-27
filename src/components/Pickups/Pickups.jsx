@@ -2,13 +2,18 @@
   import './Pickups.css';
   import { useNavigate } from 'react-router-dom';
   import OrderDetails from './OrderDetails';
-  import { db } from "../../config/firebase";
+  import { db, auth } from "../../config/firebase";
   import { getDocs, collection, query, orderBy, limit } from 'firebase/firestore';
   import { useSelector } from 'react-redux';
 
   function Pickups() {
 
     const navigate = useNavigate();
+
+    if(!auth.currentUser){
+      navigate('/signup');
+    }
+
     const [orders, setOrders] = useState([]);
     const [selectedRow, setSelectedRow] = useState(null);
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);

@@ -7,8 +7,11 @@ import { v4 as uuidv4 } from 'uuid';
 import { collection, setDoc, doc, getDoc, serverTimestamp } from "firebase/firestore";
 import { db } from '../../config/firebase';
 import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 function Summary() {
+
+
   const location = useLocation();
   const formData = location.state;
   const userDocId = useSelector((state) => state.customDocId);
@@ -46,7 +49,7 @@ function Summary() {
       const docRef = doc(addcoll, customDocId);
 
       const data = {
-        OrderId: customDocId,
+        orderId: customDocId,
         address: concatenatedAddress,
         date: serverTimestamp(),
         message: formData.message,

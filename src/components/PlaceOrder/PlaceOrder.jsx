@@ -111,7 +111,7 @@ const PlaceOrder = () => {
         navigate(`/vendor/${vendorid}/place-order/summary`, { state: updatedFormData });
 
         dispatch(setVendorID(vendorid));
-
+        
     };
 
     const handleAddress = (e) => {

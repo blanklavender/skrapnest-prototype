@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
 import { doc, addDoc, setDoc, collection, getDocs } from 'firebase/firestore';
-import Breadcrumb from '../Breadcrumb/Breadcrumb';
+// import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { useSelector } from 'react-redux';
 
 const Address = () => {
@@ -83,7 +83,7 @@ const Address = () => {
 
   return (
     <>
-    <Breadcrumb/>
+    {/* <Breadcrumb/> */}
     {loading ? (
         <p>Loading...</p>
     ): (

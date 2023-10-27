@@ -3,10 +3,23 @@ import { useParams, Link } from 'react-router-dom';
 import './VendorDetails.css';
 import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { getDoc, doc, getFirestore } from 'firebase/firestore';
+import { auth } from '../../config/firebase';
+import { useNavigate } from 'react-router-dom';
 
 function VendorDetails({ materials }) {
   const { vendorid } = useParams(); 
   const [vendorData, setVendorData] = useState();
+  const navigate = useNavigate();
+
+  function handleplaceorder() {
+
+    if(!auth.currentUser){
+      navigate('/signup');
+    }
+    else{
+      navigate(`/vendor/${vendorid}/place-order`);
+    }
+  }
 
   useEffect(() => {
     const fetchVendor = async () => {
@@ -59,9 +72,7 @@ function VendorDetails({ materials }) {
                   <img src='../location-icon.png' alt='icon' className="shop-icon"/>
                   <h5>{vendorData.add}</h5>
                 </div>
-                <Link to={`/vendor/${vendorid}/place-order`}>
-                <button className='button-next'>Place Order</button>
-                </Link>
+                <button className='button-next' onClick={handleplaceorder}>Place Order</button>
               </div>
               </div>
             </>
