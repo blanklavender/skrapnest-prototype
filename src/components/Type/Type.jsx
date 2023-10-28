@@ -54,17 +54,27 @@ const Type = () => {
           <div className='option-container'>
             {vendorsAvailable ? (
               <>
+              <div className="button-area">
               <Link className='link' to="/scrap">
                 <button className="type-option scrap">
                 </button>
               </Link>
-              <Link className='link' to="/scrap">
+              <h2 className='button-label'>Scrap</h2>
+              </div>
+              <div className="button-area">
+              <Link className='link' to="/">
                 <button className="type-option furniture">
                 </button>
               </Link>
+              <h2 className='button-label'>Furniture</h2>
+              </div>
               </>
             ) : (
-              <p class="unavail-text">Not Available</p>
+              <div>
+              <p class="unavail-text">Sit Tight! We're Coming Soon!</p>
+              <p class="furniture-bottom">Our team is working tirelessly to bring  our service to your location</p>
+              <img src="/locator.png" alt="locator"/>
+              </div>
             )}
           </div>
         )}

@@ -71,7 +71,7 @@
   @media (max-width: 768px) {
     h2 {
       font-size: 26px;
-      margin-bottom: 50px;
+      margin-bottom: 25px;
     }
 
     .page-container {
@@ -83,7 +83,6 @@
     .right-partition {
       margin-left: 0; /* Remove left margin on small screens */
       margin-top: 20px; /* Add top margin for spacing on small screens */
-      
     }
   }
   

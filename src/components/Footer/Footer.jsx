@@ -1,6 +1,8 @@
 import React from 'react';
 import './Footer.css';
 import { FaInstagram } from "react-icons/fa";
+import { IoMdMail } from "react-icons/io";
+import { BiLogoLinkedin } from "react-icons/bi";
 
 const Footer = () => {
     const handleTnC = () => {
@@ -13,6 +15,14 @@ const Footer = () => {
 
     const handleInstagramClick = () => {
         window.open('https://www.instagram.com/skrapnest/', '_blank');
+    };
+
+    const handleMailClick = () => {
+        window.open('mailto:admin@skrapnest.com', '_blank');
+    };
+
+    const handleLinkedinClick = () => {
+        window.open('https://www.linkedin.com/company/skrapnest/', '_blank');
     };
 
   return (
@@ -29,8 +39,14 @@ const Footer = () => {
         © 418 Technologies Private Limited. All rights reserved.
       </div>
       <div className="right">
+        <a className="insta-icon" onClick={handleMailClick}>
+          <IoMdMail/>
+        </a>
         <a className="insta-icon" onClick={handleInstagramClick}>
           <FaInstagram/>
+        </a>
+        <a className="insta-icon" onClick={handleLinkedinClick}>
+          <BiLogoLinkedin/>
         </a>
       </div>
     </div>

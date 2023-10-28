@@ -19,6 +19,7 @@ import { store, persistor } from './redux/store';
 import Address from "./components/Address/Address";
 import MobileOrderDetails from "./components/Pickups/MobileOrderDetails";
 import Footer from "./components/Footer/Footer";
+import Furniture from "./components/Furniture/Furniture";
 
 function App() {
   
@@ -70,6 +71,7 @@ function App() {
           <Route path="/vendor/:vendorid/place-order/summary" element={<Summary/>}/>
           <Route path="/pickups/:orderId" element={<MobileOrderDetails/>}/>
           <Route path="/vendor/:vendorid/place-order/address" element={<Address/>}/>
+          <Route path="/furniture" element={<Furniture/>}/>
         </Routes>
       <Footer/>
       </Router>

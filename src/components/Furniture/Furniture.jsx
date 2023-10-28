@@ -1,9 +1,16 @@
-import React from 'react'
+import React from 'react';  
+import MyCarousel from '../MyCarousel/MyCarousel';
+import Breadcrumb from '../Breadcrumb/Breadcrumb';
 
-const Furniture = () => {
+function Furniture({vendors}) {
+
   return (
-    <div>Furniture</div>
+    <>
+    <Breadcrumb />
+    <MyCarousel/>  
+    <p class="unavail-text furniture-comingsoon">Sit Tight! We're Coming Soon!</p>
+    </>  
   )
 }
 
-export default Furniture
+export default Furniture;

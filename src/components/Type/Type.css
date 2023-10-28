@@ -29,17 +29,23 @@ h3{
 
 .type-option {
     display: flex;
-    background-size: cover; 
+    background-size:contain; 
     background-repeat: no-repeat;
     background-position: center;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: 20px;
     min-width: 350px;
     min-height: 350px;
     width: 100%;
     height: 100%;
-    margin: 40px 0;
+    margin: 40px 0 20px 0;
+    border: 0;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.389);
+    background-color:whitesmoke;
+}
 
+.button-label{
+  text-align: center;
 }
 
 .scrap{
@@ -88,6 +94,7 @@ h3{
     min-width: 270px; 
     min-height: 270px;
     max-width: 100%; 
+    margin-bottom: 20px;
   }
 }
   
