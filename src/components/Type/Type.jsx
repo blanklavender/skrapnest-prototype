@@ -62,7 +62,7 @@ const Type = () => {
               <h2 className='button-label'>Scrap</h2>
               </div>
               <div className="button-area">
-              <Link className='link' to="/">
+              <Link className='link' to="/furniture">
                 <button className="type-option furniture">
                 </button>
               </Link>

@@ -1,14 +1,23 @@
 import React from 'react';  
 import MyCarousel from '../MyCarousel/MyCarousel';
-import Breadcrumb from '../Breadcrumb/Breadcrumb';
+import './Furniture.css';
+import { useNavigate } from 'react-router-dom';
 
-function Furniture({vendors}) {
+function Furniture() {
+
+  const navigate = useNavigate();
+
+  const handleback = () => {
+    navigate('/select');
+    };
 
   return (
     <>
-    <Breadcrumb />
-    <MyCarousel/>  
+    <MyCarousel/> 
+    <div className="furniture-container">
     <p class="unavail-text furniture-comingsoon">Sit Tight! We're Coming Soon!</p>
+    <button onClick={handleback} class="button-next back-button">Go Back!</button>
+    </div>
     </>  
   )
 }

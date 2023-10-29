@@ -1,3 +1,16 @@
 .furniture-comingsoon{
-    
+    text-align: center;
+    margin: 30px 0;
+}   
+
+.furniture-container{
+    margin-bottom: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+}
+
+.back-button{
+    width: 200px;
+    margin: 0 auto;
 }
