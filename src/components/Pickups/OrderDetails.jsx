@@ -97,9 +97,9 @@ function OrderDetails({selectedRow}) {
           <h3 className="req-label">Status: </h3>
           <h3 className="completed req-data">{orderDetail.status}</h3>
         </div>
-        <div className="feedback-button">
+        {/* <div className="feedback-button">
             <button className='button-next'>Give Feedback</button>
-        </div>
+        </div> */}
         </>
       )}
     {(orderDetail.status === 'cancelled' || orderDetail.status === 'scheduled') && (
