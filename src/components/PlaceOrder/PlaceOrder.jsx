@@ -153,14 +153,14 @@ const PlaceOrder = () => {
                     <div className="fentity">
                     <label htmlFor="address" className="form-label">Your Address:</label>
                     <div className="smessage-box">
-                    <textarea
+                    {/* <textarea
                     id="address"
                     name="address"
                     // value={formData.address}
                     // onChange={handleChange}
                     className="message-input"
                     disabled={true}
-                    required/>  
+                    required/>   */}
                     
                     {inputs.flatNo}, &nbsp;
                     {inputs.buildName}, &nbsp;
@@ -170,7 +170,7 @@ const PlaceOrder = () => {
                     {inputs.state}, &nbsp;
                     {inputs.zipcode} &nbsp;
 
-                    <button onClick={handleAddress}>Edit Address</button>                      
+                    <button className='edit-button' onClick={handleAddress}>Edit Address</button>                      
                     </div>
                 </div>
                 ):(

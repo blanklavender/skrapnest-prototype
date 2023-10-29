@@ -36,19 +36,20 @@
   
   .vendor-card h3 {
     margin-top: 10px;
-    font-size: 18px;
+    font-size: 22px;
     color: black;
+    margin-bottom: 7px;
   }
 
   .vendor-place{
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     margin-top: 2px;
   }
 
   .vendor-place h5{
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: 500;
+    font-size: 17px;
   }
 
   .card-shop-name{

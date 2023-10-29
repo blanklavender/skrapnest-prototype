@@ -34,7 +34,7 @@
     overflow-x: auto;
     white-space: nowrap;
     display: flex;
-    margin: 0 10px;
+    margin: 0 0 150px 10px;
   }
   
   .materials-list {
@@ -57,6 +57,10 @@
     height: auto;
   }
 
+  .materials-box h3 {
+    font-weight: 500;
+  }
+
 .details-icon-img{
     height: 160px;
     margin-left: 20px;
@@ -73,10 +77,10 @@
 }
 
 .vendor-subtitle{
-    font-weight: 600;
-    font-size: 18px;
+    font-weight: 500;
+    font-size: 20px;
     margin-left: 20px;
-    margin-top: 20px;
+    margin-top: 50px;
 }
 
 @media (min-width: 1280px), (min-width: 936px) {
