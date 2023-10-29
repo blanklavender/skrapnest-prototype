@@ -70,10 +70,10 @@ const Type = () => {
               </div>
               </>
             ) : (
-              <div>
+              <div className='unavail-container'>
               <p class="unavail-text">Sit Tight! We're Coming Soon!</p>
-              <p class="furniture-bottom">Our team is working tirelessly to bring  our service to your location</p>
-              <img src="/locator.png" alt="locator"/>
+              <p class="unavail-bottom">Our team is working tirelessly to bring  our service to your location</p>
+              <img className='locator-png' src="/locator.png" alt="locator"/>
               </div>
             )}
           </div>

@@ -3,13 +3,17 @@
   padding-left: 40px;
 }
 
-h1{
+.title-quote h1{
   font-weight: 600;
+  font-size: 35px;
+  margin-top: 5px;
 }
 
-h3{
+.title-quote h3{
   font-weight: 500;
   color: rgb(98, 97, 97);
+  font-size: 21px;
+  margin-top: 10px;
 }
 
 .type-header{
@@ -61,12 +65,30 @@ h3{
   background-color: #4CAF50; 
 }
 
+.unavail-container{
+  display: flex;
+  flex-direction: column;
+}
+
 .unavail-text{
   color:  #4CAF50;
   font-weight: 700;
-  font-size: 45px;
+  font-size: 47px;
   padding: 20px;
 }
+
+.unavail-bottom{
+  text-align: center;
+  font-size: 20px;
+}
+
+.locator-png{
+  height: 200px;
+  width: 200px;
+  margin: 30px auto;
+}
+
+
 
 @media (max-width: 936px) {
   .option-container {
@@ -89,12 +111,30 @@ h3{
     font-size: smaller;
   }
 
+  .title-quote h1{
+    font-size: 28px;
+  }
+  
+  .title-quote h3{
+    font-size: 18px;
+  }
+
   .type-option {
     margin: 5px; 
     min-width: 270px; 
     min-height: 270px;
     max-width: 100%; 
     margin-bottom: 20px;
+  }
+
+  .unavail-text{
+    line-height: 55px;
+    text-align: center;
+  }
+
+  .unavail-bottom{
+    line-height: 20px;
+    margin-left: 16px;
   }
 }
   

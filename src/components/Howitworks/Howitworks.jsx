@@ -3,7 +3,7 @@ import './Howitworks.css';
 
 const Howitworks = () => {
   return (
-    <div>
+    <div className='how-container'>
       <div>
         <h1 className='headingpad fheading'>How It Works</h1>
       </div>
