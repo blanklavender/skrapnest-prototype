@@ -10,9 +10,12 @@
 
     const navigate = useNavigate();
 
-    if(!auth.currentUser){
-      navigate('/signup');
-    }
+    useEffect(() => {
+      if(!auth.currentUser){
+        navigate('/signup');
+      }
+    }, []);
+      
 
     const [orders, setOrders] = useState([]);
     const [selectedRow, setSelectedRow] = useState(null);
@@ -20,17 +23,15 @@
     const [loading, setLoading] = useState(true);
     const customDocId = useSelector((state) => state.customDocId);
 
-    const handleRowClick = (orderId) => {
-      if (windowWidth > 768) {
-        // Desktop view
-        console.log(orderId);
-        setSelectedRow(orderId);
-        
-      } else {
-        // Mobile view
-        navigate(`/pickups/${orderId}`);
-      }
-    };
+    useEffect(() => {
+      const handleRowClick = (orderId) => {
+        if (windowWidth > 768) {
+          setSelectedRow(orderId);
+          
+        } else {
+            navigate(`/pickups/${orderId}`);  
+        }}
+    }, []);
 
     useEffect(() => {
       // Update the window width state when the window is resized
@@ -111,7 +112,11 @@
               <tbody>
               {loading?
               (
-                <p>Loading..</p>
+                <>
+                <tr>
+                  <td rowSpan={4}>Loading...</td>
+                </tr>
+                </>
               ):
               (
                 <>
