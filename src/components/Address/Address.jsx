@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
 import { doc, addDoc, setDoc, collection, getDocs } from 'firebase/firestore';
-// import Breadcrumb from '../Breadcrumb/Breadcrumb';
 import { useSelector } from 'react-redux';
+import './Address.css';
+import { toast, Toaster } from "react-hot-toast";
+import { useNavigate } from 'react-router-dom';
 
 const Address = () => {
 
   const customDocId = useSelector((state) => state.customDocId);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   const [inputs, setInputs] = useState({
     buildName: '',
@@ -56,6 +59,8 @@ const Address = () => {
     })
     .then(() => {
       console.log("Document has been added/updated successfully");
+      toast.success("Address updated successfully!")
+      // navigate();
     })
     .catch(error => {
       console.error(error);
@@ -83,83 +88,91 @@ const Address = () => {
 
   return (
     <>
-    {/* <Breadcrumb/> */}
     {loading ? (
         <p>Loading...</p>
     ): (
+      <div className='address-container'>
         <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="buildName">Building Name:</label>
+      <div className='address-entity'>
+        <label className='address-label' htmlFor="buildName">Building Name:</label>
         <input
           type="text"
           id="buildName"
           name="buildName"
           value={inputs.buildName}
           onChange={handleInputChange}
+          className='address-input'
         />
       </div>
-      <div>
-        <label htmlFor="city">City:</label>
+      <div className='address-entity'>
+        <label className='address-label' htmlFor="city">City:</label>
         <input
           type="text"
           id="city"
           name="city"
           value={inputs.city}
           onChange={handleInputChange}
+          className='address-input'
         />
       </div>
-      <div>
-        <label htmlFor="flatNo">Flat No:</label>
+      <div className='address-entity'>
+        <label className='address-label' htmlFor="flatNo">Flat No:</label>
         <input
           type="text"
           id="flatNo"
           name="flatNo"
           value={inputs.flatNo}
           onChange={handleInputChange}
+          className='address-input'
         />
       </div>
-      <div>
-        <label htmlFor="sector">Sector:</label>
+      <div className='address-entity'>
+        <label className='address-label' htmlFor="sector">Sector:</label>
         <input
           type="text"
           id="sector"
           name="sector"
           value={inputs.sector}
           onChange={handleInputChange}
+          className='address-input'
         />
       </div>
-      <div>
-        <label htmlFor="state">State:</label>
+      <div className='address-entity'>
+        <label className='address-label' htmlFor="state">State:</label>
         <input
           type="text"
           id="state"
           name="state"
           value={inputs.state}
           onChange={handleInputChange}
+          className='address-input'
         />
       </div>
-      <div>
-        <label htmlFor="street">Street:</label>
+      <div className='address-entity'>
+        <label className='address-label' htmlFor="street">Street:</label>
         <input
           type="text"
           id="street"
           name="street"
           value={inputs.street}
           onChange={handleInputChange}
+          className='address-input'
         />
       </div>
-      <div>
-        <label htmlFor="zipcode">Zip Code:</label>
+      <div className='address-entity'>
+        <label className='address-label' htmlFor="zipcode">Zip Code:</label>
         <input
           type="text"
           id="zipcode"
           name="zipcode"
           value={inputs.zipcode}
           onChange={handleInputChange}
+          className='address-input'
         />
       </div>
-      <button type="submit">Submit</button>
+      <button className='button-next address-button' type="submit">Submit</button>
     </form>
+    </div>
     )}
     </>
   );

@@ -1,0 +1,25 @@
+.address-container{
+    padding: 70px;
+}
+
+.address-label{
+    font-size: 20px;
+    margin-right: 10px;
+    color: rgb(42, 42, 42);
+}
+
+.address-input{
+    font-size: 20px;
+    padding: 8px;
+    padding-left: 12px;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.312);
+}
+
+.address-entity{
+    margin-bottom: 20px;
+}
+
+.address-button{
+    margin-top: 40px;
+}

@@ -91,7 +91,7 @@ function OrderDetails({selectedRow}) {
         <>
         <div className="order-entity">
           <h3 className="req-label">Order Completed On: </h3>
-          <h3 className="req-data">{orderDetail.date}</h3>
+          <h3 className="req-data">{orderDetail.completeDate.toDate().toLocaleDateString().toString()}</h3>
         </div>
         <div className="order-entity">
           <h3 className="req-label">Status: </h3>
