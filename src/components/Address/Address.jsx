@@ -60,7 +60,6 @@ const Address = () => {
     .then(() => {
       console.log("Document has been added/updated successfully");
       toast.success("Address updated successfully!")
-      // navigate();
     })
     .catch(error => {
       console.error(error);
@@ -91,6 +90,8 @@ const Address = () => {
     {loading ? (
         <p>Loading...</p>
     ): (
+      <>
+      <Toaster toastOptions={{ duration: 4000 }} />
       <div className='address-container'>
         <form onSubmit={handleSubmit}>
       <div className='address-entity'>
@@ -170,9 +171,13 @@ const Address = () => {
           className='address-input'
         />
       </div>
+      <div className="button-line">
       <button className='button-next address-button' type="submit">Submit</button>
+      <button  onClick={() => navigate(-1)} className='button-next' type="submit">Go Back</button>
+      </div>
     </form>
     </div>
+    </>
     )}
     </>
   );
