@@ -18,4 +18,17 @@
 
 .place-button{
     width: 95%;
+    min-height: 30px;
+    border-radius: 7px;
+    font-size: 17px;
 }
+
+.place-button:hover{
+    background-color: lightgreen !important;
+}
+
+@media (max-width: 736px){
+    .loc-button-modal{
+        width: 150px;
+    }
+  }
