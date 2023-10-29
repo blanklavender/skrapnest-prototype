@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { setDoc, serverTimestamp, doc, query, collection, where, getDocs } from "firebase/firestore";
 import { auth, db } from '../../config/firebase';
 import { RecaptchaVerifier, signInWithPhoneNumber, signOut } from "firebase/auth";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { setCustomDocId } from '../../redux/actions';
 
 const Signup = ({ title }) => {
@@ -18,11 +18,13 @@ const Signup = ({ title }) => {
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(false);
   const [showOTP, setShowOTP] = useState(false);
-  const [resendDisabled, setResendDisabled] = useState(false);
+  const [resendDisabled, setResendDisabled] = useState(true);
   const [countdown, setCountdown] = useState(0); 
   const [reCaptchaInstance, setReCaptchaInstance] = useState(null);
   const [sendOtp, setSendOtp] = useState(true);
   const [signload, setSignload] = useState(false);
+  const [loginState, setLoginState] = useState(false);
+  const [labelDisable, setLabelDisable] = useState(false);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -39,7 +41,7 @@ const Signup = ({ title }) => {
       clearInterval(timer);
       setCountdown(0);
       setResendDisabled(false);
-    }, 10000); 
+    }, 60000); 
   };
 
 
@@ -58,7 +60,8 @@ const Signup = ({ title }) => {
 
   const handlePhoneAuth = async () => {
     setLoading(true);
-    setCountdown(10);
+    setCountdown(60);
+    setLabelDisable(true);
 
     const formatPhone = '+' + phone;
 
@@ -205,6 +208,18 @@ const Signup = ({ title }) => {
     }
   };
 
+  useEffect(() => {
+    if (countdown > 0) {
+      setResendDisabled(true);
+      const timer = setInterval(() => {
+        setCountdown(prevCountdown => (prevCountdown - 1));
+      }, 1000);
+      return () => clearInterval(timer);
+    } else {
+      setResendDisabled(false);
+    }
+  }, [countdown]);
+
   const handleLogout = () => {
     signOut(auth)
       .then(() => {
@@ -231,16 +246,15 @@ const Signup = ({ title }) => {
         <div className="signin-right-partition">
         <div id="recaptcha-container"></div>
           <div className="right-box">
-          {auth.currentUser ? (
+          {loginState ? (
             <>
-              <h1>Login Success</h1>
-              <button onClick={handleLogout}>Logout</button>
+              <h1>Login Success, <br style={{height:'20px'}}></br> Loading...</h1>
             </>
           ) : (
             <>
               {title === 'Signup' ? (
                 <>
-                  <h2>Sign Up</h2>
+                  <h1 style={{ marginBottom: '40px'}}>Sign Up</h1>
                   <div className="fentity">
                     <label htmlFor="name" className="form-label">Your Name</label>
                     <input
@@ -251,16 +265,17 @@ const Signup = ({ title }) => {
                       onChange={(e)=> setName(e.target.value)}
                       placeholder="Enter your name"
                       className="signin-name"
+                      disabled={labelDisable}
                     />
                   </div>
                 </>
               ) : (
                 <>
-                  <h2>Log In</h2>
+                  <h1 style={{ marginBottom: '40px'}}>Login</h1>
                 </>
               )}
 
-              <div className="fentity">
+              <div className="fentity lessPadding">
                 <label htmlFor="phoneNumber" className="form-label">Phone Number</label>
                 <PhoneInput
                   country="in"
@@ -270,7 +285,9 @@ const Signup = ({ title }) => {
                   disableDropdown="true"
                   countryCodeEditable={false}
                   onChange={setPhone}
-                  searchClass="phone-input"
+                  containerStyle={{ maxWidth:'300px'}}
+                  inputStyle={{fontSize:'16px', padding:'18px', paddingInlineStart:'50px'}}
+                  disabled={labelDisable}
                 />
               </div>
 
@@ -295,8 +312,8 @@ const Signup = ({ title }) => {
               
               {showOTP ? (
                 <>
-                  <div className="fentity">
-                    <label htmlFor="name" className="form-label">Enter OTP</label>
+                  <div className="fentity lesstopPadding">
+                    <label htmlFor="name" className="form-label extratopmargin">Enter OTP</label>
                     <OtpInput
                       value={otp}
                       onChange={setOtp}
@@ -311,7 +328,7 @@ const Signup = ({ title }) => {
                   </div>
                   <button
                     onClick={handleResendOTP}
-                    className="resend-otp-button"
+                    className="send-otp"
                     disabled={resendDisabled}
                   >
                     {loading && (
@@ -325,9 +342,8 @@ const Signup = ({ title }) => {
                     <span className="timer">({countdown} s)</span>
                     )}
                   </button>
-                  <div className="signup-button">
                     <button
-                      className="button-next"
+                      className="button-next leftZero signup-button"
                       id="sign-up-button"
                       onClick={handleVerifyOTP}
                     >
@@ -339,7 +355,6 @@ const Signup = ({ title }) => {
                       )}
                       Sign Up
                     </button>
-                  </div>
                 </>
               ) : null}
               {title === 'Signup' ? (
