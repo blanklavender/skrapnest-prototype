@@ -50,6 +50,9 @@
   .vendor-place h5{
     font-weight: 500;
     font-size: 17px;
+    margin-left: 5px;
+    align-items: center;
+    margin-top: 4px;
   }
 
   .card-shop-name{
@@ -71,7 +74,16 @@
     }
 
     .vendor-card{
-      width: 12.5rem;
-      height: 19rem;
+      width: 11.5rem;
+      height: 17rem;
+    }
+
+    .card-shop-name{
+      line-height: 19px;
+    }
+
+    .vendor-place h5{
+      line-height: 18px;
+      margin-left: 5px;
     }
   }

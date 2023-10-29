@@ -162,12 +162,12 @@ const PlaceOrder = () => {
                     disabled={true}
                     required/>   */}
                     
-                    {inputs.flatNo}, &nbsp;
-                    {inputs.buildName}, &nbsp;
-                    {inputs.sector}, &nbsp;
-                    {inputs.street}, &nbsp;
-                    {inputs.city}, &nbsp;
-                    {inputs.state}, &nbsp;
+                    {inputs.flatNo} &nbsp;
+                    {inputs.buildName} &nbsp;
+                    {inputs.sector} &nbsp;
+                    {inputs.street} &nbsp;
+                    {inputs.city} &nbsp;
+                    {inputs.state} &nbsp;
                     {inputs.zipcode} &nbsp;
 
                     <button className='edit-button' onClick={handleAddress}>Edit Address</button>                      
@@ -211,7 +211,7 @@ const PlaceOrder = () => {
                 </div>
                 <div className="fentity">
                     <label className="form-label">Message (if any) </label>
-                    <div className="smessage-box">
+                    <div className="smessage-box2">
                     <textarea
                     id="message"
                     name="message"
