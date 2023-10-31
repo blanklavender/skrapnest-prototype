@@ -3,7 +3,7 @@ import './OrderDetails.css';
 import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { db } from '../../config/firebase';
-import { doc, collection, getDocs, query, where } from 'firebase/firestore';
+import { doc, collection, getDocs, query, where, updateDoc } from 'firebase/firestore';
 import { useSelector } from 'react-redux';
 
 function MobileOrderDetails() {
@@ -53,14 +53,27 @@ function MobileOrderDetails() {
     return (
     <div>Order details not found</div>
     );
-
   }
 
+  const handleCancel = async () => {
+    const orderRef = doc(db, 'users2', customDocId, 'orders', orderId);
+
+    try {
+        await updateDoc(orderRef, {
+            status: 'cancelled'
+        });
+        console.log('Order status updated successfully.');
+        window.location.reload();  
+    } catch (error) {
+        console.error('Error updating order status:', error);
+    }
+  };
+
   return (
-  <div className='det-container'>
+  <div className='det-container' style={{minHeight:'65vh'}}>
     {!loading &&
     <>
-    <div className="order-req">
+    <div className="order-req" style={{marginTop:'30px'}}>
     <h2 className='det-heading'>Your Request</h2>
     </div>
     <div className="order-entity">
@@ -103,7 +116,7 @@ function MobileOrderDetails() {
         
       </div>
       {orderDetail.status === 'scheduled' && (
-          <button className='button-next cancel-button'>Cancel Pickup Request</button>
+          <button className='button-next cancel-button' onClick={handleCancel}>Cancel Pickup Request</button>
       )}
       </>
     )}
