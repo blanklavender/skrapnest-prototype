@@ -2,7 +2,7 @@
     display: flex;
     gap: 30px;
     padding-left: 4%;
-    margin-bottom: 270px;
+    min-height: 70vh;
 }
 
 .table-container {

@@ -2,7 +2,7 @@
     padding-left: 4%;
     display: flex;
     flex-direction: row;
-    margin-bottom: 250px;
+    min-height: 65vh;
 }
 
 .about-para{

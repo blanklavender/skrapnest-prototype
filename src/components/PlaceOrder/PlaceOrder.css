@@ -1,7 +1,7 @@
 .order-container{
     justify-content: center;
     margin-top: 30px;
-    margin-bottom: 150px;
+    min-height: 65vh;
 }
 
 .order-form{
