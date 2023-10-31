@@ -344,6 +344,8 @@ const Signup = ({ title }) => {
                     <span className="timer">({countdown} s)</span>
                     )}
                   </button>
+                  {title === 'Signup' ? 
+                  (
                     <button
                       className="button-next leftZero signup-button"
                       id="sign-up-button"
@@ -357,6 +359,24 @@ const Signup = ({ title }) => {
                       )}
                       Sign Up
                     </button>
+                  )
+                  :
+                  (
+                    <button
+                      className="button-next leftZero signup-button"
+                      id="sign-up-button"
+                      onClick={handleVerifyOTP}
+                    >
+                      {signload && (
+                        <div className="spinner-container">
+                          <div className="loading-spinner">
+                          </div>
+                        </div>  
+                      )}
+                      Login
+                    </button>
+                  )}
+                    
                 </>
               ) : null}
               {title === 'Signup' ? (
