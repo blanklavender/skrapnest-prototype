@@ -3,7 +3,7 @@
   import { useNavigate } from 'react-router-dom';
   import OrderDetails from './OrderDetails';
   import { db, auth } from "../../config/firebase";
-  import { getDocs, collection, query, orderBy, limit } from 'firebase/firestore';
+  import { getDocs, collection, query, orderBy } from 'firebase/firestore';
   import { useSelector } from 'react-redux';
 
   function Pickups() {
@@ -11,11 +11,13 @@
     const navigate = useNavigate();
 
     useEffect(() => {
-      if(!auth.currentUser){
-        navigate('/signup');
-      }
+      const unsubscribe = auth.onAuthStateChanged(user => {
+        if (!user) {
+          navigate('/signup');
+        }
+      });
+      return () => unsubscribe();
     }, []);
-      
 
     const [orders, setOrders] = useState([]);
     const [selectedRow, setSelectedRow] = useState(null);
@@ -67,7 +69,7 @@
         if (customDocId) 
         {
         const addressRef = collection(db, 'users2', customDocId, 'orders')  ;
-        const q = query(addressRef, orderBy('date', 'desc'), limit(10)); 
+        const q = query(addressRef, orderBy('date', 'desc')); 
         const snap = await getDocs(q);
         const orderData = [];
         snap.forEach((doc) => {
@@ -99,6 +101,8 @@
         <div className="pickup-container">
           <div className="table-container">
             <table className='order-table'>
+            {orders.length > 0 ? 
+            (
               <thead>
                 <tr>
                 <th>Order ID</th>
@@ -107,6 +111,11 @@
                 <th>Order Details</th>
                 </tr>
               </thead>
+            )
+            :
+            (<></>)
+            }
+              
               <tbody>
               {loading?
               (
@@ -118,7 +127,8 @@
               ):
               (
                 <>
-                {orders.map((item, index) => (
+                {orders.length > 0 ? (
+                  orders.map((item, index) => (
                     <tr
                       key={item.orderId}
                       className={selectedRow === item.orderId ? 'selected-row' : ''}
@@ -133,9 +143,16 @@
                         >
                           Know More
                         </button>
-                    </td>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <>
+                  <tr>
+                    <td colSpan="4" style={{color:'darkgray', fontSize:'27px'}}>No orders placed</td>
                   </tr>
-                ))}
+                  </>
+                )}
                 </>
               )
             }

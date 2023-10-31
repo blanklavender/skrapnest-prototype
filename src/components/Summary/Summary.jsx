@@ -111,6 +111,7 @@ function Summary() {
                 <div className="fvendor">
                     <label className="form-label">Selected Vendor:</label>
                     <h2 className="fvendor-name">{formData.vendor}</h2>
+                    <h3 style={{fontWeight:'400'}}>Address: {formData.vendoradd}</h3>
                 </div>
                 <div className="fentity">
                     <label htmlFor="email" className="form-label">Your Email-ID:</label>

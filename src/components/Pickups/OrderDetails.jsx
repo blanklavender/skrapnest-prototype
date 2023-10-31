@@ -21,7 +21,7 @@ function OrderDetails({selectedRow}) {
             status: 'cancelled'
         });
         console.log('Order status updated successfully.');
-        window.location.reload();
+        window.location.reload();  
     } catch (error) {
         console.error('Error updating order status:', error);
     }
@@ -107,6 +107,10 @@ function OrderDetails({selectedRow}) {
         <div className="order-entity">
           <h3 className="req-label">Sell: </h3>
           <h3 className="req-data">{orderDetail.urgency}</h3>
+        </div>
+        <div className="order-entity">
+          <h3 className="req-label">Placed on: </h3>
+          <h3 className="req-data">{orderDetail.date.toDate().toLocaleDateString().toString()}</h3>
         </div>
         <div className="order-entity">
           <h3 className="req-label">Status: </h3>

@@ -106,6 +106,7 @@ const PlaceOrder = () => {
         const updatedFormData = {
             ...formData,
             vendor: vendorData ? vendorData.name : '', 
+            vendoradd: vendorData ? vendorData.add : '', 
             addressData: inputs,
           };
         navigate(`/vendor/${vendorid}/place-order/summary`, { state: updatedFormData });
@@ -133,7 +134,10 @@ const PlaceOrder = () => {
                     <label className="form-label">Selected Vendor:</label>
                     {
                         vendorData? 
-                        (<h2 className="fvendor-name">{vendorData.name}</h2>)
+                        (<>
+                        <h2 className="fvendor-name">{vendorData.name}</h2>
+                        <h3 style={{fontWeight:'400'}}>Address: <hr style={{minHeight:'8px', border:'none'}}/>{vendorData.add}</h3>
+                        </>)
                         :
                         (<p>Loading...</p>)
                     }
@@ -161,16 +165,29 @@ const PlaceOrder = () => {
                     className="message-input"
                     disabled={true}
                     required/>   */}
-                    
-                    {inputs.flatNo} &nbsp;
-                    {inputs.buildName} &nbsp;
-                    {inputs.sector} &nbsp;
-                    {inputs.street} &nbsp;
-                    {inputs.city} &nbsp;
-                    {inputs.state} &nbsp;
-                    {inputs.zipcode} &nbsp;
 
-                    <button className='edit-button' onClick={handleAddress}>Edit Address</button>                      
+                    { Object.values(inputs).some(value => value !== '')  ? 
+                    (
+                      <>
+                      {inputs.flatNo}, &nbsp;
+                      {inputs.buildName}, &nbsp;
+                      Sector-{inputs.sector}, &nbsp;
+                      {inputs.street}, &nbsp;
+                      {inputs.city}, &nbsp;
+                      {inputs.state}, &nbsp;
+                      {inputs.zipcode} &nbsp;
+
+                      <button className='edit-button' onClick={handleAddress}>Edit Address</button>
+                      </>
+                    )
+                    :
+                    (
+                      <>
+                      <>&nbsp;</>
+                      <button className='edit-button' onClick={handleAddress}>Add Address</button>
+                      </>
+                    )}
+                                        
                     </div>
                 </div>
                 ):(
@@ -221,7 +238,18 @@ const PlaceOrder = () => {
                     />
                      </div>
                 </div>
-                <button type="submit" className='button-next'>Proceed</button>
+                { Object.values(inputs).some(value => value !== '')  ? 
+                    (
+                      <>
+                      <button type="submit" className='button-next'>Proceed</button>
+                      </>
+                    )
+                    :
+                    (
+                      <>
+                      </>
+                    )}
+                
             </div>
             </div>
         </form>                   

@@ -74,16 +74,29 @@ const Address = () => {
       const thatcoll = collection(addressRef, 'address');
       const snap = await getDocs(thatcoll);
 
-      snap.forEach((doc)=>{
-        const addressData = doc.data();
-        setInputs(addressData);
+      if (!snap.empty) {
+        snap.forEach((doc) => {
+          const addressData = doc.data();
+          setInputs(addressData);
+          setLoading(false);
+        });
+      } else {
+        setInputs({
+          buildName: '',
+          city: '',
+          flatNo: '',
+          sector: '',
+          state: '',
+          street: '',
+          zipcode: '',
+        });
         setLoading(false);
-      })
+      }
     }
-    };
-  
-    fetchData();
-  }, [customDocId]);
+  };
+
+  fetchData();
+}, [customDocId]);
 
   return (
     <>
@@ -103,6 +116,7 @@ const Address = () => {
           value={inputs.buildName}
           onChange={handleInputChange}
           className='address-input'
+          required
         />
       </div>
       <div className='address-entity'>
@@ -114,6 +128,7 @@ const Address = () => {
           value={inputs.city}
           onChange={handleInputChange}
           className='address-input'
+          required
         />
       </div>
       <div className='address-entity'>
@@ -125,6 +140,7 @@ const Address = () => {
           value={inputs.flatNo}
           onChange={handleInputChange}
           className='address-input'
+          required
         />
       </div>
       <div className='address-entity'>
@@ -136,6 +152,7 @@ const Address = () => {
           value={inputs.sector}
           onChange={handleInputChange}
           className='address-input'
+          required
         />
       </div>
       <div className='address-entity'>
@@ -147,6 +164,7 @@ const Address = () => {
           value={inputs.state}
           onChange={handleInputChange}
           className='address-input'
+          required
         />
       </div>
       <div className='address-entity'>
@@ -158,6 +176,7 @@ const Address = () => {
           value={inputs.street}
           onChange={handleInputChange}
           className='address-input'
+          required
         />
       </div>
       <div className='address-entity'>
@@ -169,6 +188,7 @@ const Address = () => {
           value={inputs.zipcode}
           onChange={handleInputChange}
           className='address-input'
+          required
         />
       </div>
       <div className="button-line">

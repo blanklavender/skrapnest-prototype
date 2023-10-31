@@ -130,6 +130,8 @@ const Signup = ({ title }) => {
           setDoc(docRef, userData)
           .then(() => {
             console.log(userData);
+            navigate("/select");
+            setLoading(false);
           })
           .catch(error => {
               console.log(error);
