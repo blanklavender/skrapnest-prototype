@@ -1,8 +1,5 @@
 import './loading.css';
-import React, { useState, useEffect } from 'react';
-import OtpInput from 'react-otp-input';
-import PhoneInput from 'react-phone-input-2';
-import 'react-phone-input-2/lib/style.css';
+import React, { useState, useEffect, useRef } from 'react';
 import './Signup.css';
 import { toast, Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -63,7 +60,7 @@ const Signup = ({ title }) => {
     setCountdown(60);
     setLabelDisable(true);
 
-    const formatPhone = '+' + phone;
+    const formatPhone = '+91' + phone;
 
     signInWithPhoneNumber(auth, formatPhone, reCaptchaInstance)
     .then((confirmationResult) => {
@@ -233,6 +230,28 @@ const Signup = ({ title }) => {
         console.error("Logout error:", error);
       });
   };
+  
+  const inputRefs = Array(6).fill(0).map((_, i) => useRef(null));
+
+  const handleOtpChange = (index, value) => {
+    setOtp((prevOtp) => {
+      const updatedOtp = prevOtp.split('');
+      updatedOtp[index] = value;
+      return updatedOtp.join('');
+    });
+
+    // Move to the next input box
+    if (value && index < 5) {
+      inputRefs[index + 1].current.focus();
+    }
+  };
+
+  const handleKeyDown = (e, index) => {
+    if (e.key === 'Backspace' && index > 0 && !otp[index]) {
+      // Move to the previous input box on Backspace if the current box is empty
+      inputRefs[index - 1].current.focus();
+    }
+  };
 
   return (
     <div>
@@ -276,21 +295,22 @@ const Signup = ({ title }) => {
                   <h1 style={{ marginBottom: '40px'}}>Login</h1>
                 </>
               )}
-
+                
               <div className="fentity lessPadding">
                 <label className="form-label">Phone Number</label>
-                <PhoneInput
-                  country="in"
-                  onlyCountries={["in"]}
-                  value={phone}
-                  placeholder="Enter 10 digit number"
-                  disableDropdown="true"
-                  countryCodeEditable={false}
-                  onChange={setPhone}
-                  containerStyle={{ maxWidth:'300px'}}
-                  inputStyle={{fontSize:'16px', padding:'18px', paddingInlineStart:'50px'}}
-                  disabled={labelDisable}
-                />
+                <div className="phone-container">
+                  <div className="india-tag">
+                    <p>+91</p>
+                  </div>
+                  <input
+                      type="tel"
+                      placeholder="Enter your phone number"
+                      maxLength={10}
+                      onChange={(e)=> setPhone(e.target.value)}
+                      className="signin-name phone-width"
+                      disabled={labelDisable}
+                    />
+                </div>
               </div>
 
               {sendOtp ? 
@@ -316,17 +336,20 @@ const Signup = ({ title }) => {
                 <>
                   <div className="fentity lesstopPadding">
                     <label className="form-label extratopmargin">Enter OTP</label>
-                    <OtpInput
-                      value={otp}
-                      onChange={setOtp}
-                      numInputs={6}
-                      inputType="tel"
-                      shouldAutoFocus={true}
-                      containerStyle="otp-container"
-                      inputStyle="otp-input"
-                      inputContainerStyle="otp-input-container"
-                      renderInput={(props) => <input {...props} />}
-                    />
+                    <div className="otp-container">
+                    {Array.from({ length: 6 }, (_, index) => (
+                        <input
+                          key={index}
+                          type="text"
+                          maxLength={1}
+                          value={otp[index] || ''}
+                          onChange={(e) => handleOtpChange(index, e.target.value)}
+                          onKeyDown={(e) => handleKeyDown(e, index)}
+                          ref={inputRefs[index]}
+                          className='otp-box'
+                        />
+                      ))}
+                    </div>
                   </div>
                   <button
                     onClick={handleResendOTP}
