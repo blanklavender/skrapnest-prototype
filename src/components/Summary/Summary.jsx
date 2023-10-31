@@ -103,7 +103,7 @@ function Summary() {
       <Breadcrumb/>
       <div className="order-container">
         <div className="order-heading">
-            <h1 className="fheading">Place Order</h1>
+            <h1 className="fheading">Summary</h1>
         </div>
         <div className="order-data">
             <div className="order-form">

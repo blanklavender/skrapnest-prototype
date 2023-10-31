@@ -276,7 +276,7 @@ const Signup = ({ title }) => {
               )}
 
               <div className="fentity lessPadding">
-                <label htmlFor="phoneNumber" className="form-label">Phone Number</label>
+                <label className="form-label">Phone Number</label>
                 <PhoneInput
                   country="in"
                   onlyCountries={["in"]}
@@ -313,7 +313,7 @@ const Signup = ({ title }) => {
               {showOTP ? (
                 <>
                   <div className="fentity lesstopPadding">
-                    <label htmlFor="name" className="form-label extratopmargin">Enter OTP</label>
+                    <label className="form-label extratopmargin">Enter OTP</label>
                     <OtpInput
                       value={otp}
                       onChange={setOtp}

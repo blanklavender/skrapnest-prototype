@@ -25,7 +25,7 @@
     background-color: white;
     border: 0;
     height: 2em;
-    padding-top: 6px;
+    padding-top: 2px;
 }
 
 .loc_drop:hover{
@@ -44,6 +44,10 @@
 
     .loc_place{
         font-size: 15px;
+    }
+
+    .loc_drop{
+        padding-top: 0px;
     }
 
     .drop_img{

@@ -23,16 +23,14 @@
     const [loading, setLoading] = useState(true);
     const customDocId = useSelector((state) => state.customDocId);
 
-    useEffect(() => {
-      const handleRowClick = (orderId) => {
-        if (windowWidth > 768) {
-          setSelectedRow(orderId);
-          
-        } else {
-            navigate(`/pickups/${orderId}`);  
-        }}
-    }, []);
-
+    const handleRowClick = (orderId) => {
+      if (windowWidth > 768) {
+        setSelectedRow(orderId);
+        
+      } else {
+          navigate(`/pickups/${orderId}`);  
+      }}
+      
     useEffect(() => {
       // Update the window width state when the window is resized
       const handleWindowResize = () => {

@@ -6,7 +6,6 @@ import { useSelector, useDispatch } from 'react-redux';
 import { setArea } from '../../redux/actions';
 
 function Loc_modal({ isOpen, onClose }) {
-  if (!isOpen) return null;
   const dispatch = useDispatch();
 
   const [displayMumbaiAreas, setDisplayMumbaiAreas] = useState(false);
@@ -31,9 +30,10 @@ function Loc_modal({ isOpen, onClose }) {
   const MumbaiList = useSelector((state) => state.mumbaiList);
   const NaviMumbaiList = useSelector((state) => state.naviMumbaiList);
 
+  if (!isOpen) return null;
   return (
     <div className="modal">
-      <div className="modal-content">
+      <div className="locmodal-content">
         <h2 className='modal-title'>Change location?</h2>
         <div className="place-buttons">
             <button className='button-next loc-button-modal' 
@@ -66,6 +66,9 @@ function Loc_modal({ isOpen, onClose }) {
                 </ul>
             </>
         )}
+        </div>
+        <div className="down-arrow">
+          <img src="/down-arrow.png"/>
         </div>
       </div>
     </div>
