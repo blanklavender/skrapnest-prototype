@@ -315,6 +315,7 @@ const Signup = ({ title }) => {
 
               {sendOtp ? 
               (
+                <div className="send-otp-container">
                 <button
                 onClick={handlePhoneAuth}
                 className="send-otp"
@@ -327,6 +328,7 @@ const Signup = ({ title }) => {
                   )}
                   Send OTP via SMS
                 </button>
+                </div>
               )
               : (
                 null
