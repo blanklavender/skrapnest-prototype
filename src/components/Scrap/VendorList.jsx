@@ -3,11 +3,11 @@ import { useNavigate } from 'react-router-dom';
 import './VendorList.css';
 import { db } from "../../config/firebase";
 import { getDocs, collection, query, where, getFirestore } from 'firebase/firestore';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setVendorID, clearVendorId } from '../../redux/actions';
 
 function VendorList() {
-
+  const subArea = useSelector((state) => state.subArea);
   const [vendors, setVendors] = useState([]);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -23,7 +23,8 @@ function VendorList() {
     const fetchVendors = async () => {
       try {
         const vendorsRef = collection(db,'vendors');
-        const snapshot = await getDocs(vendorsRef);
+        const q2 = query(vendorsRef, where('subArea', '==', subArea));
+        const snapshot = await getDocs(q2);
         const vendorData = [];
 
         snapshot.forEach((doc) => {
